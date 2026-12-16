@@ -16,7 +16,7 @@ export function SiteHeader() {
         <Link
           href="/"
           className="-ml-1 rounded px-1 text-[1.3125rem] leading-none text-fg"
-          aria-label={`${person.name}, home`}
+          aria-label={`MK. ${person.name}, home`}
         >
           <Monogram />
         </Link>

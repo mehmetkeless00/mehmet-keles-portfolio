@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { renderOgImage, ogSize } from "@/lib/og";
 
@@ -11,7 +12,8 @@ export async function generateStaticParams() {
 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const project = getProject(slug) ?? projects[0];
+  const project = getProject(slug);
+  if (!project) notFound();
   return renderOgImage({
     eyebrow: `Case study ${project.index} · ${project.category}`,
     title: project.name,

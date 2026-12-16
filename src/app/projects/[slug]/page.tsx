@@ -11,6 +11,14 @@ import { ResultBlocks } from "@/components/project/result-blocks";
 import { ArrowLeft, ArrowRight } from "@/components/ui/icons";
 import { jsonLdString, sourceCodeJsonLd } from "@/lib/structured-data";
 
+/**
+ * The whole page must come from static output. With Partial Prefetching an
+ * unlisted slug would otherwise stream the shell with a 200 before notFound()
+ * runs; with 'navigation' the first request waits for the full render, so
+ * unknown slugs get a real 404.
+ */
+export const ensureStatic = "navigation";
+
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }

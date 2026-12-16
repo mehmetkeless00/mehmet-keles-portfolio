@@ -22,22 +22,21 @@ export function ProjectLinks({
         <ButtonLink
           href={`/projects/${project.slug}`}
           variant="primary"
-          aria-label={`View ${project.name} case study`}
           className={grid ? "col-span-2" : undefined}
         >
-          View Case Study
+          View Case Study<span className="sr-only">: {project.name}</span>
           <ArrowRight className="size-3.5" />
         </ButtonLink>
       ) : null}
       {project.links.demo ? (
-        <ButtonLink href={project.links.demo} variant="secondary" external aria-label={`${project.name} live demo (opens in a new tab)`}>
-          Live Demo
+        <ButtonLink href={project.links.demo} variant="secondary" external>
+          Live Demo<span className="sr-only">: {project.name}</span>
           <ArrowUpRight className="size-3.5" />
         </ButtonLink>
       ) : null}
-      <ButtonLink href={project.links.source} variant="secondary" external aria-label={`${project.name} source code on GitHub (opens in a new tab)`}>
+      <ButtonLink href={project.links.source} variant="secondary" external>
         <GitHubIcon className="size-3.5" />
-        Source
+        Source<span className="sr-only"> code on GitHub: {project.name}</span>
       </ButtonLink>
     </div>
   );

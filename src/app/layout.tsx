@@ -31,7 +31,6 @@ export const metadata: Metadata = {
     title: site.defaultTitle,
     description: site.description,
   },
-  robots: { index: true, follow: true },
   formatDetection: { email: false, telephone: false, address: false },
 };
 

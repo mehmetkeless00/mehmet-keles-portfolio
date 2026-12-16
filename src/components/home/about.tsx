@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 export function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="frame rails">
-      <div className="border-t border-line py-16 sm:py-20">
+      <div className="py-14 sm:py-20">
         <SectionHeading id="about-heading" number="04" label="Background" title="About" />
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
@@ -38,7 +38,7 @@ export function About() {
 export function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-heading" className="frame rails">
-      <div className="border-t border-line py-16 sm:py-20">
+      <div className="py-14 sm:py-20">
         <SectionHeading id="skills-heading" number="05" label="Toolbox" title="Technical skills" />
         <div className="grid gap-px overflow-hidden border-y border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {skills.map((group) => (

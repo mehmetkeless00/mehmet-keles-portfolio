@@ -5,7 +5,7 @@ import { TechList } from "@/components/project/bits";
 export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-heading" className="frame rails">
-      <div className="border-t border-line py-16 sm:py-20">
+      <div className="py-14 sm:py-20">
         <SectionHeading id="experience-heading" number="03" label="Work" title="Experience" />
         <ol className="border-t border-fg/80">
           {experience.map((item) => (

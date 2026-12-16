@@ -248,44 +248,22 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       <nav aria-label="More projects" className="frame rails">
         <div className="grid border-t border-line sm:grid-cols-2">
-          {previous ? (
-            <Link href={`/projects/${previous.slug}`} className="group flex flex-col gap-2 border-b border-line py-8 sm:border-b-0 sm:border-r sm:pr-8">
-              <span className="label inline-flex items-center gap-2">
-                <ArrowLeft className="size-3.5" /> Previous · {previous.index}
-              </span>
-              <span className="text-[1.25rem] font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent">
-                {previous.name}
-              </span>
-            </Link>
-          ) : (
-            <Link href="/#projects" className="group flex flex-col gap-2 border-b border-line py-8 sm:border-b-0 sm:border-r sm:pr-8">
-              <span className="label inline-flex items-center gap-2">
-                <ArrowLeft className="size-3.5" /> Back
-              </span>
-              <span className="text-[1.25rem] font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent">
-                All projects
-              </span>
-            </Link>
-          )}
-          {next ? (
-            <Link href={`/projects/${next.slug}`} className="group flex flex-col items-end gap-2 py-8 text-right sm:pl-8">
-              <span className="label inline-flex items-center gap-2">
-                Next · {next.index} <ArrowRight className="size-3.5" />
-              </span>
-              <span className="text-[1.25rem] font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent">
-                {next.name}
-              </span>
-            </Link>
-          ) : (
-            <Link href="/#projects" className="group flex flex-col items-end gap-2 py-8 text-right sm:pl-8">
-              <span className="label inline-flex items-center gap-2">
-                Back <ArrowRight className="size-3.5" />
-              </span>
-              <span className="text-[1.25rem] font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent">
-                All projects
-              </span>
-            </Link>
-          )}
+          <Link href={`/projects/${previous.slug}`} className="group flex flex-col gap-2 border-b border-line py-8 sm:border-b-0 sm:border-r sm:pr-8">
+            <span className="label inline-flex items-center gap-2">
+              <ArrowLeft className="size-3.5" /> Previous · {previous.index}
+            </span>
+            <span className="text-[1.25rem] font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent">
+              {previous.name}
+            </span>
+          </Link>
+          <Link href={`/projects/${next.slug}`} className="group flex flex-col items-end gap-2 py-8 text-right sm:pl-8">
+            <span className="label inline-flex items-center gap-2">
+              Next · {next.index} <ArrowRight className="size-3.5" />
+            </span>
+            <span className="text-[1.25rem] font-semibold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent">
+              {next.name}
+            </span>
+          </Link>
         </div>
         <div className="border-t border-line py-5 text-center">
           <Link href="/#projects" className="link-underline text-[0.875rem] text-fg-2 hover:text-fg">

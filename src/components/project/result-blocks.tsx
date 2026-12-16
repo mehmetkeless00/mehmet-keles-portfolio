@@ -11,9 +11,17 @@ export function ProjectImage({ image, sizes = "(min-width: 1024px) 760px, 100vw"
           <Image src={image.src} width={image.width} height={image.height} alt={image.alt} sizes={sizes} className="h-auto w-full" />
         </div>
       </div>
-      {image.caption ? (
-        <figcaption className="mt-3.5 text-[0.8125rem] leading-relaxed text-muted">{image.caption}</figcaption>
-      ) : null}
+      <figcaption className="mt-3.5 flex flex-col gap-1.5 text-[0.8125rem] leading-relaxed text-muted sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+        {image.caption ? <span>{image.caption}</span> : <span />}
+        <a
+          href={image.src}
+          target="_blank"
+          rel="noopener"
+          className="label shrink-0 py-1 text-muted transition-colors duration-150 hover:text-accent sm:py-0"
+        >
+          Full size<span className="sr-only"> image (opens in a new tab)</span> ↗
+        </a>
+      </figcaption>
     </figure>
   );
 }
@@ -50,7 +58,7 @@ function Comparison({ block }: { block: Extract<ResultBlock, { type: "comparison
       </ul>
       <p className="mt-5 flex items-center justify-between gap-4 text-[0.75rem] text-muted">
         <span className="label">{block.lowerIsBetter ? "Lower is better" : "Higher is better"}</span>
-        <span className="label">Scale 0–100%</span>
+        <span className="label">{block.scale ?? "Scale 0–100%"}</span>
       </p>
       <p className="mt-3 text-[0.8125rem] leading-relaxed text-muted">{block.footnote}</p>
     </figure>

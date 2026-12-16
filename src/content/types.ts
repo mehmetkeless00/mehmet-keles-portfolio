@@ -54,6 +54,8 @@ export type ResultBlock =
       rows: ComparisonRow[];
       /** Whether lower values are better (e.g. hallucination rate). */
       lowerIsBetter?: boolean;
+      /** Label for the bar scale; defaults to "Scale 0–100%". */
+      scale?: string;
       footnote: string;
     }
   | { type: "stats"; title?: string; items: { value: string; label: string }[] }

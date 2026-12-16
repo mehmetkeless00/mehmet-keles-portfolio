@@ -53,7 +53,7 @@ export const projects: Project[] = [
         "A vLLM benchmark on a T4 comparing FP16, AWQ and GPTQ for throughput, latency and GSM8K accuracy.",
         "rag-service: document upload, hybrid retrieval and cited answers over 27 public tenancy and real-estate documents from four jurisdictions, with a 54-question evaluation set.",
         "A QLoRA fine-tune of Llama 3.2 3B that turns rental listings into JSON, compared with zero-shot and few-shot baselines on 200 held-out listings.",
-        "The platform: production images, a Helm chart, an Argo CD app-of-apps, CI to GHCR, kube-prometheus-stack with alerts, network policies and a LiteLLM gateway.",
+        "The platform: container images, a Helm chart, an Argo CD app-of-apps, CI to GHCR, kube-prometheus-stack with alerts, network policies and a LiteLLM gateway.",
       ],
       howItWorks: {
         intro:
@@ -353,6 +353,7 @@ export const projects: Project[] = [
             { label: "Keyword / seniority heuristic", value: 66, display: "ρ 0.66" },
             { label: "Gemini analysis", value: 78, display: "ρ 0.78", emphasis: true },
           ],
+          scale: "Scale ρ 0–1",
           footnote:
             "On the yes/no decision (score ≥ 50 vs. label ≥ 2) the two are level: F1 0.78 for the heuristic and 0.77 for Gemini. Both over-match on hard negatives, roles that look similar but are wrong.",
         },
@@ -550,10 +551,12 @@ export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
 
+/** Previous and next project, wrapping around so every page links to two others. */
 export function getAdjacentProjects(slug: string) {
   const i = projects.findIndex((p) => p.slug === slug);
+  const n = projects.length;
   return {
-    previous: i > 0 ? projects[i - 1] : undefined,
-    next: i >= 0 && i < projects.length - 1 ? projects[i + 1] : undefined,
+    previous: projects[(i - 1 + n) % n],
+    next: projects[(i + 1) % n],
   };
 }

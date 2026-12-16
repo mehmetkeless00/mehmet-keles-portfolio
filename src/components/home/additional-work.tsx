@@ -7,7 +7,7 @@ import { ExternalLink } from "@/components/ui/links";
 export function AdditionalWork() {
   return (
     <section id="more-work" aria-labelledby="more-work-heading" className="frame rails">
-      <div className="border-t border-line py-16 sm:py-20">
+      <div className="py-14 sm:py-20">
         <SectionHeading id="more-work-heading" number="02" label="Also built" title="Additional engineering work" />
 
         <article aria-labelledby="thesis-heading" className="grid gap-10 lg:grid-cols-12 lg:gap-12">

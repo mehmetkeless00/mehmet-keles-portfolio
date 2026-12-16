@@ -27,7 +27,9 @@ function FeaturedProject({ project, first }: { project: Project; first: boolean 
             <p className="label mt-2.5">{project.category}</p>
           </div>
         </div>
-        <ProjectLinks project={project} className="hidden lg:flex" />
+        <div className="hidden lg:block">
+          <ProjectLinks project={project} />
+        </div>
       </header>
 
       <Link
@@ -50,7 +52,9 @@ function FeaturedProject({ project, first }: { project: Project; first: boolean 
         </div>
       </div>
 
-      <ProjectLinks project={project} className="mt-8 lg:hidden" />
+      <div className="mt-8 lg:hidden">
+        <ProjectLinks project={project} />
+      </div>
     </article>
   );
 }

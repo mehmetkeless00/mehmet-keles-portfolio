@@ -85,22 +85,29 @@ export async function renderOgImage({
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 76, fontWeight: 600, color: ink, letterSpacing: -3.5, lineHeight: 1.02 }}>{title}</div>
-            <div style={{ marginTop: 22, fontSize: 30, color: "#3a3b40", lineHeight: 1.35, maxWidth: 940, letterSpacing: -0.5 }}>{subtitle}</div>
+            <div style={{ marginTop: 22, fontSize: 30, color: "#3a3b40", lineHeight: 1.35, maxWidth: 980, letterSpacing: -0.5 }}>{subtitle}</div>
           </div>
-          <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", borderTop: `1px solid ${ink}`, paddingTop: 22 }}>
-            <div style={{ display: "flex", gap: 56 }}>
-              {metrics.map((m) => (
-                <div key={m.label} style={{ display: "flex", flexDirection: "column" }}>
-                  <div style={{ fontSize: 34, fontWeight: 600, color: ink, letterSpacing: -1 }}>{m.value}</div>
-                  <div style={{ fontFamily: "Geist Mono", fontSize: 16, color: muted, marginTop: 6 }}>{m.label}</div>
-                </div>
-              ))}
-            </div>
-            <div style={{ display: "flex", fontFamily: "Geist Mono", fontSize: 18, color: muted }}>Mehmet Keleş</div>
+          <div style={{ display: "flex", gap: 40, borderTop: `1px solid ${ink}`, paddingTop: 22 }}>
+            {metrics.map((m) => (
+              <div key={m.label} style={{ display: "flex", flexDirection: "column", width: 300 }}>
+                <div style={{ fontSize: 34, fontWeight: 600, color: ink, letterSpacing: -1 }}>{m.value}</div>
+                <div style={{ fontFamily: "Geist Mono", fontSize: 16, color: muted, marginTop: 6, lineHeight: 1.4 }}>{m.label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     ),
     { ...ogSize, fonts: await fonts() },
   );
+}
+
+/**
+ * Shortens a project description for a social card without cutting a phrase:
+ * the first sentence, and only the part before a colon if there is one.
+ */
+export function ogSummary(description: string) {
+  const sentence = description.split(/(?<=\.)\s/)[0];
+  const clause = sentence.includes(":") ? `${sentence.slice(0, sentence.indexOf(":"))}.` : sentence;
+  return clause.trim();
 }

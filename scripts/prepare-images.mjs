@@ -53,17 +53,7 @@ const jobs = [
     dest: "fitflow/home-light.webp",
     width: 1600,
   },
-  {
-    src: "fitai-ai-fitness-planner/apps/web/docs/screenshots/home-mobile.png",
-    dest: "fitflow/home-mobile.webp",
-    width: 600,
-  },
   // Private LLM Platform — terminal output and dashboards, no keys visible.
-  {
-    src: "private-llm-platform/docs/demo/02-argocd-tree.png",
-    dest: "private-llm-platform/argocd-tree.webp",
-    width: 1418,
-  },
   {
     src: "private-llm-platform/docs/demo/03-rag.png",
     dest: "private-llm-platform/rag-answer.webp",
@@ -73,11 +63,6 @@ const jobs = [
     src: "private-llm-platform/docs/demo/04-finetune.png",
     dest: "private-llm-platform/finetune-listing.webp",
     width: 1308,
-  },
-  {
-    src: "private-llm-platform/docs/demo/05-gateway.png",
-    dest: "private-llm-platform/gateway-checks.webp",
-    width: 956,
   },
   {
     src: "private-llm-platform/docs/demo/06-grafana.png",

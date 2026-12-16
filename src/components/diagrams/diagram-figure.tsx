@@ -54,7 +54,7 @@ export function DiagramFigure({
   className?: string;
 }) {
   return (
-    <figure className={cn("m-0", className)}>
+    <figure className={cn(className)}>
       <div className="crop">
         <div className="paper rounded-[3px] border border-line p-4 sm:p-6 lg:p-8">
           <DiagramArt id={id} instance={instance} />

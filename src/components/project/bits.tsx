@@ -33,7 +33,7 @@ export function HighlightList({ items, className }: { items: Highlight[]; classN
       )}
     >
       {items.map((h) => (
-        <div key={h.label} className="flex flex-col-reverse gap-2 bg-bg py-5 sm:px-5 sm:first:pl-0">
+        <div key={h.label} className="flex flex-col-reverse gap-1.5 bg-bg py-4 sm:gap-2 sm:px-5 sm:py-5 sm:first:pl-0">
           <dt className="text-[0.8125rem] leading-snug text-muted">{h.label}</dt>
           <dd className="text-[1.625rem] font-semibold leading-none tracking-[-0.03em] text-fg sm:text-[1.75rem]">
             <HighlightValue value={h.value} />

@@ -27,7 +27,7 @@ await mkdir("qa/screenshots", { recursive: true });
 const browser = await chromium.launch();
 for (const [theme] of themes.map((t) => [t])) {
   for (const [wname, width, height] of widths) {
-    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1, reducedMotion: "reduce" });
     await context.addInitScript((t) => localStorage.setItem("theme", t), theme);
     const page = await context.newPage();
     for (const [name, path] of pages) {

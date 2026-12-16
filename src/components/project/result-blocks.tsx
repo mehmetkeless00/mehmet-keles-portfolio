@@ -5,7 +5,7 @@ import { HighlightValue } from "./bits";
 
 export function ProjectImage({ image, sizes = "(min-width: 1024px) 760px, 100vw" }: { image: ImageAsset; sizes?: string }) {
   return (
-    <figure className="m-0">
+    <figure>
       <div className="crop">
         <div className="overflow-hidden rounded-[3px] border border-line bg-surface">
           <Image src={image.src} width={image.width} height={image.height} alt={image.alt} sizes={sizes} className="h-auto w-full" />
@@ -20,7 +20,7 @@ export function ProjectImage({ image, sizes = "(min-width: 1024px) 760px, 100vw"
 
 function Comparison({ block }: { block: Extract<ResultBlock, { type: "comparison" }> }) {
   return (
-    <figure className="m-0 border-t border-fg/80 pt-5">
+    <figure className="border-t border-fg/80 pt-5">
       <figcaption>
         <p className="text-base font-semibold tracking-[-0.01em] text-fg">{block.title}</p>
         <p className="mt-1.5 text-[0.875rem] leading-relaxed text-muted">{block.description}</p>

@@ -1,36 +1,212 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mehmet Keleş — Engineering Portfolio
 
-## Getting Started
+Personal portfolio of Mehmet Keleş, Computer Engineer (Backend & AI). It is a
+fully static Next.js site with three project case studies, hand-drawn
+architecture diagrams, real screenshots and evaluation results taken from the
+project repositories.
 
-First, run the development server:
+- No CMS, database, authentication, analytics, cookies, tracking or contact form.
+- All content lives in typed TypeScript files under `src/content/`.
+- Every page is prerendered at build time, including the Open Graph images.
+
+## Technology stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, React Server Components, Cache Components) |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4 with CSS variables for both themes |
+| Fonts | Geist and Geist Mono through `next/font/local` (no font requests at runtime) |
+| Images | `next/image` (AVIF/WebP), sources prepared with `sharp` |
+| Diagrams | Inline SVG React components with a text version for screen readers |
+| Social images | `next/og`, generated statically per page |
+| Testing | ESLint, `tsc`, Playwright + axe-core, contrast and wording checks |
+
+Client-side JavaScript is limited to the theme toggle and the mobile menu.
+
+## Requirements
+
+- Node.js 20.9 or newer (developed with Node 22)
+- npm
+
+## Installation
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run dev            # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Production build
 
-## Learn More
+```bash
+npm run build
+npm run start          # serves the build on http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+`npm run verify` runs everything that should pass before a commit: lint,
+type check, colour-contrast check, banned-phrase check and the production build.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### End-to-end tests
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npx playwright install chromium   # once
+npm run build
+npm run test:e2e
+```
 
-## Deploy on Vercel
+The suite starts `next start` on port 3100 (or reuses a server already running
+there) and checks every page at 375, 768 and 1440 px in light and dark mode:
+horizontal overflow, console and hydration errors, broken images, axe WCAG 2.1
+AA rules, internal links, the 404 status of unknown URLs, theme persistence,
+the mobile menu, the skip link and the project pager.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`node scripts/screenshots.mjs http://localhost:3100` saves full-page and
+viewport screenshots of every page to `qa/screenshots/` (ignored by Git) for
+visual review.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Directory structure
+
+```
+src/
+  app/                      Routes, metadata, OG images, sitemap, robots, 404
+    projects/[slug]/        Case study page and its OG/Twitter images
+  components/
+    layout/                 Header, footer, theme script/toggle, mobile menu
+    home/                   Homepage sections
+    project/                Project cover, links, highlights, result blocks
+    diagrams/               SVG architecture diagrams and shared primitives
+    ui/                     Buttons, links, icons, section headings, monogram
+  content/                  All site content (edit these files)
+    site.ts                 Name, title, contact links, CV switch, site URL
+    projects.ts             Featured projects and case studies
+    profile.ts              Experience, education, about, skills, thesis, other work
+    types.ts                Content types
+  lib/                      JSON-LD, OG image renderer, class helper
+  assets/fonts/             Geist TTF files used by the OG image renderer
+public/images/projects/     Optimised screenshots, one folder per project
+scripts/                    Image preparation, contrast, wording, screenshots
+tests/e2e/                  Playwright tests
+CONTENT_AUDIT.md            Where every claim and number on the site comes from
+```
+
+## Editing content
+
+All text is in `src/content/`. Components never contain personal or project
+facts, so most changes touch only these files.
+
+- **Name, headline, email, GitHub, LinkedIn:** `src/content/site.ts` (`person`).
+- **Experience, education, about text, skills, thesis, other work:** `src/content/profile.ts`.
+- **Projects and case studies:** `src/content/projects.ts`. Each project has
+  homepage fields (`description`, `technologies`, `highlights`, `status`,
+  `links`, `cover`) and a `caseStudy` object with the case study sections.
+- **Page titles and descriptions:** `site` in `site.ts` and `seo` on each project.
+
+After editing, run `npm run verify`. The wording check
+(`scripts/check-banned-phrases.mjs`) fails the build step if a phrase from the
+avoid-list (for example "cutting-edge" or "production-grade") appears, or if
+FitFlow is described as AI-powered.
+
+If a number changes, update `CONTENT_AUDIT.md` with its source as well.
+
+## Replacing screenshots
+
+1. Put the new image in `public/images/projects/<project-slug>/`, ideally as
+   WebP around 1600 px wide. Check it for personal data first: real names,
+   e-mail addresses, employer names, API keys or tokens.
+2. Reference it in `src/content/projects.ts` with its real `width` and
+   `height` (these prevent layout shift) and a descriptive `alt` text:
+
+   ```ts
+   {
+     src: "/images/projects/fitflow/result-workout.webp",
+     width: 1600,
+     height: 1000,
+     alt: "FitFlow workout tab with sets, reps and rest times for each day",
+     caption: "Workout tab: …",
+   }
+   ```
+
+`scripts/prepare-images.mjs` shows how the current images were cropped and
+converted from local clones of the source repositories:
+`node scripts/prepare-images.mjs /path/to/folder-with-clones`.
+
+To read a file's dimensions, run
+`node -e "require('sharp')('file.webp').metadata().then(m=>console.log(m.width,m.height))"`.
+
+## Adding a project
+
+1. Add an object to the `projects` array in `src/content/projects.ts`. The
+   type in `src/content/types.ts` lists every required field; TypeScript
+   reports anything missing. Give it a unique `slug` and the next `index`
+   (`"04"`).
+2. Choose a cover: `{ kind: "image", image: {...} }` or
+   `{ kind: "diagram", diagram: "<id>" }`. A new diagram needs a component in
+   `src/components/diagrams/`, an id in `DiagramId` and an entry in
+   `diagram-figure.tsx`.
+3. Run `npm run build`. The case study page, its OG and Twitter images, the
+   sitemap entry, the homepage entry and the previous/next links are generated
+   from the array; nothing else needs to change.
+
+## Adding a public CV
+
+The CV button is hidden because no public CV exists yet.
+
+1. Save the PDF as `public/Mehmet-Keles-CV.pdf`. Check that it contains no
+   phone number or home address you do not want to publish.
+2. In `src/content/site.ts`, set `resume.enabled` to `true`. `resume.href` and
+   `resume.label` control the path and the button text.
+3. Rebuild. A "Download CV" button appears in the hero and a "Resume" link in the
+   navigation (desktop and mobile menu).
+
+## Production domain
+
+The canonical URL used in metadata, the sitemap, robots.txt, JSON-LD and Open
+Graph tags comes from `resolveSiteUrl()` in `src/content/site.ts`:
+
+1. `NEXT_PUBLIC_SITE_URL` if it is set (for example `https://example.com`, no trailing slash);
+2. otherwise Vercel's `VERCEL_PROJECT_PRODUCTION_URL` (the project's production domain);
+3. otherwise `http://localhost:3000`.
+
+When you connect a custom domain, set `NEXT_PUBLIC_SITE_URL` to it in the
+Vercel project settings and redeploy.
+
+## Deploying to Vercel
+
+1. Create an empty GitHub repository and push this project:
+
+   ```bash
+   git remote add origin git@github.com:<user>/<repo>.git
+   git push -u origin main
+   ```
+
+2. In Vercel, choose **Add New… → Project**, import the repository and keep the
+   detected defaults (Framework: Next.js, Build command: `next build`, Output:
+   automatic, Install command: `npm install`). Node.js 20 or newer is required
+   (Project Settings → Build and Deployment → Node.js Version; 22.x recommended).
+3. Optional: add the environment variable `NEXT_PUBLIC_SITE_URL` for
+   Production once you have a custom domain.
+4. Deploy. Every page is static, so no server functions, database or secrets
+   are needed.
+5. Custom domain: Project Settings → Domains → Add, follow the DNS
+   instructions, then set `NEXT_PUBLIC_SITE_URL` and redeploy.
+6. After the first deployment, open `/sitemap.xml`, `/robots.txt` and a case
+   study's `/opengraph-image` to confirm they use the production domain, and
+   test a link preview with a social card validator.
+
+## Security headers
+
+`next.config.ts` sends `X-Content-Type-Options`, `Referrer-Policy`,
+`X-Frame-Options: DENY`, `Permissions-Policy` and HSTS. A Content Security
+Policy is not set: Next.js injects inline scripts (and the theme script runs
+inline to prevent a flash of the wrong theme), so a strict CSP would need a
+nonce, which requires per-request rendering and would end static generation.
+
+## License
+
+Content, text and screenshots © Mehmet Keleş. The Geist fonts are distributed
+under the SIL Open Font License (`src/assets/fonts/OFL-LICENSE.txt`).

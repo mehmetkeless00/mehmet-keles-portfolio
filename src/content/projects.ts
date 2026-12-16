@@ -370,7 +370,7 @@ export const projects: Project[] = [
         },
       ],
       limitations: [
-        "Reference labels are LLM-generated and were not reviewed by people.",
+        "Reference labels are LLM-generated and were not reviewed by people, and the same model also wrote the synthetic CVs, so labels and CVs may share its assumptions.",
         "Gemini was evaluated on a 100-pair sample because of free-tier quota; the heuristic was scored on every valid pair.",
         "Most listings in the main set are 500-character snippets; full listings are evaluated separately in a smaller subset.",
         "Both systems over-match on hard negatives (neighbouring roles).",

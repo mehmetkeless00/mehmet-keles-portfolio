@@ -2,15 +2,58 @@ import Link from "next/link";
 import { projects } from "@/content/projects";
 import type { Project } from "@/content/types";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { DiagramArt } from "@/components/diagrams/diagram-figure";
 import { ProjectCover } from "@/components/project/project-cover";
 import { HighlightList, StatusList, TechList } from "@/components/project/bits";
 import { ProjectLinks } from "@/components/project/project-links";
 
+/** The homepage visual: a simplified diagram if one is set, else the cover. */
+function HomeVisual({ project, first }: { project: Project; first: boolean }) {
+  const href = `/projects/${project.slug}`;
+  const caption =
+    project.homeVisual?.caption ?? (project.cover.kind === "image" ? project.cover.image.caption : undefined);
+  return (
+    <figure>
+      <Link
+        href={href}
+        tabIndex={-1}
+        aria-hidden="true"
+        className="block transition-opacity duration-150 hover:opacity-[0.94]"
+      >
+        {project.homeVisual ? (
+          <div className="crop">
+            <div className="paper rounded-[3px] border border-line px-3 py-4 sm:px-5 sm:py-5">
+              <DiagramArt id={project.homeVisual.id} instance={`home-${project.slug}`} />
+            </div>
+          </div>
+        ) : (
+          <ProjectCover
+            project={project}
+            instance={`home-${project.slug}`}
+            priority={first}
+            sizes="(min-width: 1200px) 640px, (min-width: 1024px) 55vw, 100vw"
+          />
+        )}
+      </Link>
+      {caption ? <figcaption className="mt-3 text-[0.75rem] leading-relaxed text-muted">{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
+function Meta({ project, className }: { project: Project; className?: string }) {
+  return (
+    <div className={className}>
+      <TechList items={project.technologies} />
+      <StatusList status={project.status} className="mt-3" />
+    </div>
+  );
+}
+
 function FeaturedProject({ project, first }: { project: Project; first: boolean }) {
   const headingId = `project-${project.slug}`;
   return (
-    <article aria-labelledby={headingId} className={first ? "pt-7" : "border-t border-line pt-8 sm:pt-10"}>
-      <header className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+    <article aria-labelledby={headingId} className={first ? "pt-6" : "border-t border-line pt-10 sm:pt-12"}>
+      <header className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex items-start gap-4 sm:gap-6">
           <span className="tabular pt-1 font-mono text-sm text-accent sm:text-base" aria-hidden="true">
             {project.index}
@@ -27,32 +70,24 @@ function FeaturedProject({ project, first }: { project: Project; first: boolean 
             <p className="label mt-2.5">{project.category}</p>
           </div>
         </div>
-        <div className="hidden lg:block">
+        <div className="hidden lg:block lg:pt-1.5">
           <ProjectLinks project={project} />
         </div>
       </header>
 
-      <Link
-        href={`/projects/${project.slug}`}
-        tabIndex={-1}
-        aria-hidden="true"
-        className="mt-7 block transition-opacity duration-150 hover:opacity-[0.94] sm:mt-8"
-      >
-        <ProjectCover project={project} instance={`home-${project.slug}`} priority={first} />
-      </Link>
-
-      <div className="mt-9 grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <p className="text-[1.0625rem] leading-relaxed text-fg-2">{project.description}</p>
-          <TechList items={project.technologies} className="mt-5" />
-          <StatusList status={project.status} className="mt-4" />
+          <HighlightList items={project.highlights} layout="stack" className="mt-6" />
+          <Meta project={project} className="mt-6 hidden lg:block" />
         </div>
         <div className="lg:col-span-7">
-          <HighlightList items={project.highlights} />
+          <HomeVisual project={project} first={first} />
         </div>
       </div>
 
-      <div className="mt-8 lg:hidden">
+      <Meta project={project} className="mt-7 lg:hidden" />
+      <div className="mt-7 lg:hidden">
         <ProjectLinks project={project} />
       </div>
     </article>
@@ -62,7 +97,7 @@ function FeaturedProject({ project, first }: { project: Project; first: boolean 
 export function FeaturedProjects() {
   return (
     <section id="projects" aria-labelledby="projects-heading" className="frame rails">
-      <div className="pb-16 pt-6 sm:pb-24 sm:pt-8">
+      <div className="pb-14 pt-4 sm:pb-20 sm:pt-6">
         <SectionHeading
           id="projects-heading"
           number="01"
@@ -72,7 +107,7 @@ export function FeaturedProjects() {
           compact
           className="mb-0"
         />
-        <div className="flex flex-col gap-20 sm:gap-28">
+        <div className="flex flex-col gap-14 sm:gap-20">
           {projects.map((project, i) => (
             <FeaturedProject key={project.slug} project={project} first={i === 0} />
           ))}

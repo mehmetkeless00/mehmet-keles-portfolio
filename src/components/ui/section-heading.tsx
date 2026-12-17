@@ -36,7 +36,7 @@ export function SectionHeading({
     );
   }
   return (
-    <div className={cn("mb-10 sm:mb-14", className)}>
+    <div className={cn("mb-8 sm:mb-11", className)}>
       <div className="flex items-center gap-3">
         <span className="label tabular text-accent">§ {number}</span>
         <span className="label">{label}</span>
@@ -45,7 +45,7 @@ export function SectionHeading({
       </div>
       <h2
         id={id}
-        className="mt-5 max-w-3xl text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.03em] text-fg sm:text-[2.25rem]"
+        className="mt-4 max-w-3xl text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.03em] text-fg sm:text-[2.25rem]"
       >
         {title}
       </h2>

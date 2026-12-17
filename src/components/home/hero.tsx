@@ -2,38 +2,40 @@ import { person, resume } from "@/content/site";
 import { ButtonLink } from "@/components/ui/links";
 import { ArrowDown, DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/icons";
 
+// A compact summary next to the introduction. It adds specifics (places,
+// degree, languages) rather than repeating the sentences on the left.
 const facts = [
   { term: "Focus", detail: "Backend · Applied AI · Infrastructure" },
-  { term: "Degree", detail: "B.Sc. Computer Engineering, 2025" },
-  { term: "Abroad", detail: "Erasmus+ in Łódź (study) and Lisbon (internship)" },
-  { term: "Stack", detail: "Python · TypeScript · C# · Kubernetes" },
+  { term: "Education", detail: "B.Sc. Computer Engineering", href: "/#education" },
+  { term: "International", detail: "Lisbon, Portugal · Łódź, Poland" },
+  { term: "Core stack", detail: "Python · TypeScript · C# · Kubernetes" },
 ];
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-heading" className="frame rails">
-      <div className="grid gap-12 pb-12 pt-12 sm:pb-14 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-14 lg:pt-16">
-        <div className="lg:col-span-8">
+      <div className="grid gap-10 pb-10 pt-10 sm:pb-12 sm:pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-12 lg:pt-14">
+        <div className="lg:col-span-7">
           <p className="label flex items-center gap-2.5">
             <span className="inline-block size-1.5 rounded-[1px] bg-accent" aria-hidden="true" />
             {person.title}
           </p>
           <h1
             id="hero-heading"
-            className="mt-6 text-[2.875rem] font-semibold leading-[0.98] tracking-[-0.045em] text-fg sm:text-[4.25rem] lg:text-[5rem]"
+            className="mt-5 text-[2.875rem] font-semibold leading-[0.98] tracking-[-0.045em] text-fg sm:text-[4.25rem] lg:text-[5rem]"
           >
             {person.name}
             <span className="text-accent" aria-hidden="true">
               .
             </span>
           </h1>
-          <p className="mt-7 max-w-[34ch] text-[1.3125rem] leading-[1.35] tracking-[-0.015em] text-fg-2 sm:text-[1.625rem]">
+          <p className="mt-6 max-w-[36ch] text-[1.3125rem] leading-[1.35] tracking-[-0.015em] text-fg sm:text-[1.625rem]">
             {person.headline}
           </p>
-          <p className="mt-5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-muted sm:text-base">
+          <p className="mt-4 max-w-[54ch] text-[0.9375rem] leading-relaxed text-fg-2 sm:text-base">
             {person.intro}
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <ButtonLink href="/#projects" variant="primary">
               View Projects
               <ArrowDown className="size-3.5" />
@@ -80,15 +82,23 @@ export function Hero() {
           </div>
         </div>
 
-        <aside className="lg:col-span-4 lg:self-end" aria-label="At a glance">
+        <aside className="lg:col-span-5 lg:self-end lg:pl-6 xl:pl-10" aria-label="At a glance">
           <dl className="border-t border-fg/80">
             {facts.map((fact) => (
               <div
                 key={fact.term}
-                className="grid grid-cols-[5.5rem_1fr] gap-3 border-b border-line py-3 text-[0.8125rem] leading-snug"
+                className="grid grid-cols-[7rem_1fr] gap-3 border-b border-line py-3 text-[0.875rem] leading-snug"
               >
-                <dt className="label pt-px">{fact.term}</dt>
-                <dd className="text-fg-2">{fact.detail}</dd>
+                <dt className="label pt-0.5">{fact.term}</dt>
+                <dd className="text-fg">
+                  {fact.href ? (
+                    <a href={fact.href} className="link-underline hover:text-accent">
+                      {fact.detail}
+                    </a>
+                  ) : (
+                    fact.detail
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

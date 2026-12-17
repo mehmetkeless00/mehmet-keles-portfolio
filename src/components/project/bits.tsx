@@ -1,21 +1,26 @@
 import type { Highlight, Project } from "@/content/types";
 import { cn } from "@/lib/cn";
 
-/** Renders "87.5% → 93.8%" with an accent-coloured arrow. */
+/**
+ * A separator that reads as "to" for screen readers but copies as the
+ * visible symbol, so selected text is "87.5% → 93.8%", not "→ to".
+ */
+export function RangeSeparator({ symbol = "→", className }: { symbol?: string; className?: string }) {
+  return (
+    <span role="img" aria-label="to" className={className}>
+      {symbol}
+    </span>
+  );
+}
+
+/** Renders "87.5% → 93.8%": accent arrow, and the result in accent. */
 export function HighlightValue({ value, className }: { value: string; className?: string }) {
   const parts = value.split("→").map((p) => p.trim());
   return (
     <span className={cn("tabular", className)}>
       {parts.map((part, i) => (
-        <span key={part}>
-          {i > 0 ? (
-            <>
-              <span className="mx-[0.18em] text-accent" aria-hidden="true">
-                →
-              </span>
-              <span className="sr-only"> to </span>
-            </>
-          ) : null}
+        <span key={part} className={i > 0 && i === parts.length - 1 ? "text-accent" : undefined}>
+          {i > 0 ? <RangeSeparator className="mx-[0.18em] text-accent" /> : null}
           {part}
         </span>
       ))}
@@ -23,7 +28,30 @@ export function HighlightValue({ value, className }: { value: string; className?
   );
 }
 
-export function HighlightList({ items, className }: { items: Highlight[]; className?: string }) {
+export function HighlightList({
+  items,
+  layout = "row",
+  className,
+}: {
+  items: Highlight[];
+  /** "row": side by side from sm up. "stack": one per line. */
+  layout?: "row" | "stack";
+  className?: string;
+}) {
+  if (layout === "stack") {
+    return (
+      <dl className={cn("divide-y divide-line border-y border-line", className)}>
+        {items.map((h) => (
+          <div key={h.label} className="flex flex-col-reverse gap-1.5 py-3.5">
+            <dt className="text-[0.8125rem] leading-snug text-muted">{h.label}</dt>
+            <dd className="text-[1.5rem] font-semibold leading-none tracking-[-0.03em] text-fg sm:text-[1.625rem]">
+              <HighlightValue value={h.value} />
+            </dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
   return (
     <dl
       className={cn(

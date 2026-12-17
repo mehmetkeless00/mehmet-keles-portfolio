@@ -1,5 +1,5 @@
-import { person } from "@/content/site";
-import { ArrowUpRight, GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
+import { person, resume } from "@/content/site";
+import { ArrowUpRight, DownloadIcon, GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
 
 /**
  * Closing contact section. On the homepage it carries the section number;
@@ -62,6 +62,20 @@ export function Contact({ number }: { number?: string }) {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>
+              {resume.enabled ? (
+                <li>
+                  <a
+                    href={resume.href}
+                    download={resume.filename}
+                    className="inline-flex items-center gap-2 text-fg-2 transition-colors hover:text-fg"
+                  >
+                    <DownloadIcon className="size-4" />
+                    <span>
+                      Resume <span className="font-mono text-xs text-muted">PDF</span>
+                    </span>
+                  </a>
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>

@@ -96,7 +96,7 @@ test.describe("mobile navigation", () => {
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
 
     await page.getByRole("button", { name: "Open menu" }).click();
-    await expect(menu.getByRole("link")).toHaveText(["Projects", "Experience", "Education", "About", "Contact"]);
+    await expect(menu.getByRole("link")).toHaveText(["Projects", "Experience", "Education", "About", /^Resume/, "Contact"]);
     await menu.getByRole("link", { name: "Education" }).click();
     await expect(menu).toBeHidden();
     await expect(page).toHaveURL(/#education$/);
@@ -123,7 +123,7 @@ test.describe("desktop navigation", () => {
   test("header links jump to sections, below the sticky header", async ({ page }) => {
     await page.goto("/");
     const nav = page.getByRole("navigation", { name: "Main" });
-    await expect(nav.getByRole("link")).toHaveText(sections.map(([label]) => label));
+    await expect(nav.getByRole("link")).toHaveText(["Projects", "Experience", "Education", "About", /^Resume/, "Contact"]);
     for (const [label, id] of sections) {
       await nav.getByRole("link", { name: label, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));

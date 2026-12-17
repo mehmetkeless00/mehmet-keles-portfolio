@@ -12,7 +12,7 @@ const linkClass =
 export function SiteHeader() {
   const items: NavItem[] = [
     ...navigation,
-    ...(resume.enabled ? [{ label: "Resume", href: resume.href, download: true }] : []),
+    ...(resume.enabled ? [{ label: "Resume", href: resume.href, file: true }] : []),
     contactNav,
   ];
 
@@ -30,10 +30,11 @@ export function SiteHeader() {
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex items-center gap-0.5 lg:gap-1">
               {items.map((item) =>
-                item.download ? (
+                item.file ? (
                   <li key={item.href}>
-                    <a href={item.href} className={linkClass}>
+                    <a href={item.href} className={linkClass} target="_blank" rel="noopener noreferrer">
                       {item.label}
+                      <span className="sr-only"> (PDF, opens in a new tab)</span>
                     </a>
                   </li>
                 ) : (

@@ -41,9 +41,10 @@ export function Hero() {
               <ArrowDown className="size-3.5" />
             </ButtonLink>
             {resume.enabled ? (
-              <ButtonLink href={resume.href} variant="secondary" download>
+              <ButtonLink href={resume.href} variant="secondary" download={resume.filename}>
                 <DownloadIcon className="size-3.5" />
                 {resume.label}
+                <span className="sr-only"> (PDF)</span>
               </ButtonLink>
             ) : null}
             <ul className="flex items-center gap-1 sm:ml-2" aria-label="Profiles and email">

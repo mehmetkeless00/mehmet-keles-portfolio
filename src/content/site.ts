@@ -34,15 +34,17 @@ export const person = {
 } as const;
 
 /**
- * Resume / CV download.
+ * Resume / CV.
  *
- * No public CV is published yet, so `enabled` is false and every CV button
- * is hidden. To publish one: put the PDF at public/Mehmet-Keles-CV.pdf and
- * set `enabled: true`.
+ * The PDF is generated from resume/cv.content.mjs by `npm run resume` and
+ * served from public/Mehmet-Keles-CV.pdf. With `enabled: false` every CV
+ * link (hero button, Resume nav item, contact link) is hidden.
  */
 export const resume = {
-  enabled: false,
+  enabled: true,
   href: "/Mehmet-Keles-CV.pdf",
+  /** File name the browser saves the download under. */
+  filename: "Mehmet-Keles-CV.pdf",
   label: "Download CV",
 } as const;
 

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 
-export type NavItem = { label: string; href: string; section?: string; download?: boolean };
+/** `file`: a link to a document (the CV PDF), opened in a new tab. */
+export type NavItem = { label: string; href: string; section?: string; file?: boolean };
 
 /** Menu button and drop-down panel for small screens. */
 export function MobileNav({ items }: { items: readonly NavItem[] }) {
@@ -58,13 +59,17 @@ export function MobileNav({ items }: { items: readonly NavItem[] }) {
           <ul className="flex flex-col">
             {items.map((item) => (
               <li key={item.href}>
-                {item.download ? (
+                {item.file ? (
                   <a
                     href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="flex h-12 items-center gap-3 border-b border-line text-base text-fg before:h-1.5 before:w-1.5 before:rounded-full before:opacity-0"
                     onClick={() => setOpen(false)}
                   >
                     {item.label}
+                    <span className="font-mono text-xs text-muted">PDF</span>
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (
                   <Link

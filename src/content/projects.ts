@@ -12,12 +12,12 @@ export const projects: Project[] = [
     name: "Private LLM Platform",
     category: "LLM infrastructure · RAG · Fine-tuning",
     description:
-      "A self-hosted LLM platform for companies that cannot send data to external APIs: model serving, RAG answers with citations and a fine-tuned extraction model, deployed on Kubernetes with GitOps, monitoring and a gateway for per-team keys and budgets.",
+      "A self-hosted LLM platform combining model serving, hybrid retrieval, fine-tuning and Kubernetes-based deployment. Built and evaluated using an 8 GB MacBook and free GPU resources on Kaggle.",
     technologies: ["Python", "FastAPI", "Qdrant", "QLoRA", "Kubernetes"],
     highlights: [
-      { value: "87.5% → 93.8%", label: "correct RAG answers after fixing retrieval" },
-      { value: "45% → 1.4%", label: "hallucinated values after QLoRA fine-tuning" },
-      { value: "$0", label: "GPU spend: an 8 GB MacBook and free Kaggle T4s" },
+      { value: "87.5% → 93.8%", label: "correct RAG answers after improving retrieval (48 questions, checked by hand)" },
+      { value: "45% → 1.4%", label: "hallucinated values in a separate QLoRA extraction experiment (200 listings)" },
+      { value: "$0", label: "GPU rental cost: free Kaggle T4s for benchmarks and training" },
     ],
     status: [{ label: "Source on GitHub", tone: "neutral" }],
     links: { source: "https://github.com/mehmetkeless00/private-llm-platform" },
@@ -25,23 +25,28 @@ export const projects: Project[] = [
       kind: "diagram",
       id: "llm-platform",
       label:
-        "Architecture of the Private LLM Platform: teams call a LiteLLM gateway and a RAG service inside a Kubernetes cluster; models run on local hardware.",
+        "Self-hosted deployment architecture of the Private LLM Platform: teams call a LiteLLM gateway and a RAG service inside a Kubernetes cluster; open-weight models are served by Ollama, with vLLM as a GPU-node option.",
+    },
+    homeVisual: {
+      kind: "diagram",
+      id: "llm-overview",
+      caption: "Simplified overview. The case study has the detailed architecture.",
     },
     seo: {
       title: "Private LLM Platform — case study",
       description:
-        "Self-hosted LLM platform on an 8 GB laptop and free T4 GPUs: hybrid RAG with citations (87.5% → 93.8% correct), QLoRA fine-tuning (45% → 1.4% hallucinated values), Kubernetes, Argo CD and a LiteLLM gateway.",
+        "Self-hosted LLM platform built on an 8 GB laptop with free Kaggle T4 GPUs: hybrid RAG with citations (87.5% → 93.8% correct), a separate QLoRA extraction experiment (45% → 1.4% hallucinated values), Kubernetes, Argo CD and a LiteLLM gateway.",
     },
     languages: ["Python", "Shell"],
     caseStudy: {
       overview: [
-        "A self-hosted LLM platform for a company that cannot send its data to external APIs. It covers the whole path: serving open-weight models, answering questions over private documents with citations, fine-tuning a small model on sector data (real estate), and running it on Kubernetes with GitOps, monitoring and a gateway that gives each team its own key, rate limit and budget.",
-        "It was built in five phases, each with a measured result kept as a raw file in the repository. The whole stack ran on an 8 GB MacBook; GPU work used free Kaggle T4s, so total GPU spend was $0.",
+        "A personal project: a self-hosted LLM platform designed for organisations that cannot send their documents to external APIs. It covers serving open-weight models, answering questions over documents with citations, fine-tuning a small model on sector data (real estate), and deploying the services on Kubernetes with GitOps, monitoring and a gateway that gives each team its own key, rate limit and budget.",
+        "It was built in five phases, each with a measured result kept as a raw file in the repository. The local cluster ran on an 8 GB MacBook. GPU benchmarks and training ran on free Kaggle T4s, an experimentation environment outside the deployment, so the GPU rental cost was $0.",
       ],
       facts: [
         { label: "Type", value: "Personal project" },
         { label: "Hardware", value: "8 GB MacBook · free Kaggle T4" },
-        { label: "GPU spend", value: "$0" },
+        { label: "GPU rental cost", value: "$0" },
         { label: "Models", value: "Llama 3.2 3B · nomic-embed-text" },
       ],
       problem: [
@@ -57,7 +62,7 @@ export const projects: Project[] = [
       ],
       howItWorks: {
         intro:
-          "Every request stays inside the company boundary. Teams call either the gateway directly or the RAG service, which itself calls models through the gateway.",
+          "Every component in the deployment is self-hosted. Teams call either the gateway directly or the RAG service, which itself calls models through the gateway.",
         steps: [
           {
             title: "Gateway",
@@ -73,7 +78,7 @@ export const projects: Project[] = [
           },
           {
             title: "Serving",
-            body: "On the laptop, Ollama runs Llama 3.2 3B on the Mac's GPU and pods reach it through a selector-less Service. On a GPU node the same route points to vLLM with the fine-tuned LoRA adapter.",
+            body: "On the laptop, Ollama runs Llama 3.2 3B on the Mac's GPU and pods reach it through a selector-less Service. On a GPU cluster the same Service name would front vLLM with the fine-tuned LoRA adapter; that route is prepared in the gateway but was only run on Kaggle.",
           },
           {
             title: "Operations",
@@ -84,7 +89,7 @@ export const projects: Project[] = [
       diagram: {
         id: "llm-platform",
         caption:
-          "Platform architecture. Solid lines are request paths; dashed lines are GitOps sync and metrics scraping.",
+          "Self-hosted deployment architecture. Solid lines are request paths. The dashed vLLM node is the GPU-node option, benchmarked on Kaggle T4s rather than run in the local cluster.",
       },
       secondaryDiagram: {
         id: "rag-pipeline",
@@ -121,8 +126,8 @@ export const projects: Project[] = [
           type: "stats",
           title: "Resource budget",
           items: [
-            { value: "8 GB", label: "MacBook running the full stack: Ollama, k3d cluster, monitoring" },
-            { value: "$0", label: "GPU spend — free Kaggle T4s for benchmarks and training" },
+            { value: "8 GB", label: "MacBook running the local stack: Ollama, k3d cluster, monitoring" },
+            { value: "$0", label: "GPU rental cost: free Kaggle T4s for benchmarks and training" },
             { value: "94 min", label: "QLoRA training on one T4, 4.4 GB peak GPU memory" },
             { value: "142 s", label: "from a Git commit to the change running in the cluster" },
           ],
@@ -218,11 +223,12 @@ export const projects: Project[] = [
     name: "ApplyPilot AI",
     category: "Full-stack LLM application",
     description:
-      "Compares a resume with a job posting and returns a fit score, skill gaps, ATS keyword coverage and rewrite suggestions in English or Turkish. A deterministic guard drops any suggestion that invents a fact.",
+      "A bilingual application that compares resumes against job descriptions, identifies skill gaps and generates tailored improvement suggestions. Rule-based validation helps prevent unsupported claims in generated content.",
     technologies: ["Next.js", "TypeScript", "Supabase", "Gemini API", "Zod"],
     highlights: [
-      { value: "493", label: "automated tests run in CI on every push" },
-      { value: "550", label: "CV–job pairs in the evaluation harness (LLM-generated labels)" },
+      { value: "493", label: "automated tests, run in CI on every push" },
+      { value: "550", label: "LLM-labelled CV–job pairs for evaluation; Gemini scored on a 100-pair sample" },
+      { value: "EN · TR", label: "English and Turkish analysis and interface" },
     ],
     status: [{ label: "Live demo", tone: "live" }],
     links: {
@@ -232,16 +238,17 @@ export const projects: Project[] = [
     cover: {
       kind: "image",
       image: {
-        src: img("applypilot-ai", "analysis.webp"),
+        src: img("applypilot-ai", "landing-en.webp"),
         width: 1600,
-        height: 792,
-        alt: "ApplyPilot AI analysis page showing a fit score of 68 out of 100 with a written fit assessment, in a Turkish-language report.",
+        height: 760,
+        alt: "ApplyPilot AI landing page in English, with a sample score card showing a fit score, strengths, gaps to close and ATS keyword counts.",
+        caption: "Public landing page of the live demo. The score card is the page's built-in example, not a stored analysis.",
       },
     },
     seo: {
       title: "ApplyPilot AI — case study",
       description:
-        "Resume–job matching with schema-validated Gemini output, a deterministic fabrication guard, 493 automated tests and an evaluation harness of 550 CV–job pairs with LLM-generated labels.",
+        "Bilingual resume–job matching with schema-validated Gemini output, a rule-based fabrication guard, 493 automated tests and an evaluation harness of 550 LLM-labelled CV–job pairs.",
     },
     languages: ["TypeScript"],
     caseStudy: {
@@ -261,7 +268,7 @@ export const projects: Project[] = [
       ],
       built: [
         "An analysis engine that makes one Gemini call with JSON output constrained by a schema derived from the same Zod schema that validates the response.",
-        "A deterministic fabrication guard that drops rewrite suggestions introducing a year, metric or proper noun that the original text and resume do not contain, in both languages.",
+        "A rule-based fabrication guard that drops rewrite suggestions introducing a year, metric or proper noun that the original text and resume do not contain, in both languages.",
         "A versioned resume library: applying a suggestion re-checks it on the server and creates a new immutable version; a re-score compares the new version with the previous run.",
         "Plan quotas and rate limits counted in an append-only usage ledger, Stripe billing with idempotent webhooks, SSRF-safe job URL import and row-level security on every table.",
         "Job search through Adzuna and Remotive, with a deterministic “estimated match” score that needs no AI call.",
@@ -307,11 +314,11 @@ export const projects: Project[] = [
         },
         {
           title: "Do not trust the model with facts",
-          choice: "A deterministic post-generation guard instead of relying on the prompt.",
+          choice: "A rule-based check after generation instead of relying on the prompt alone.",
           reasoning:
             "The prompt already forbids changing resume facts, yet models occasionally “correct” dates anyway. A rule-based check is predictable, runs on every suggestion and has its own tests.",
           tradeoff:
-            "It is conservative by design: a suggestion that adds any unsupported year, metric or proper noun is dropped, even when a person might accept it.",
+            "It is conservative by design: a suggestion that adds any unsupported year, metric or proper noun is dropped, even when a person might accept it. It only catches those patterns, so it reduces unsupported claims rather than ruling them out.",
         },
         {
           title: "Count usage in an append-only ledger",
@@ -326,9 +333,9 @@ export const projects: Project[] = [
           type: "stats",
           items: [
             { value: "493", label: "automated tests: routes, engine, guard, billing, i18n" },
-            { value: "550", label: "CV–job pairs in the evaluation set" },
-            { value: "30", label: "synthetic CV personas written from a spec" },
-            { value: "100", label: "pair sample used to evaluate Gemini (free-tier quota)" },
+            { value: "550", label: "CV–job pairs in the full evaluation set, scored by the heuristic" },
+            { value: "100", label: "pairs in the separate sample used to evaluate Gemini (free-tier quota)" },
+            { value: "30", label: "synthetic CV personas, written by an LLM from a spec" },
           ],
         },
         {
@@ -340,9 +347,16 @@ export const projects: Project[] = [
           ],
         },
         {
+          type: "text",
+          title: "Two datasets, two scopes",
+          body: [
+            "The full set has 550 pairs: 450 with 500-character listing snippets and 100 with full listings. The keyword heuristic was scored on every valid pair (429 and 99). Gemini was scored only on a separate 100-pair sample because of free-tier quota, so the comparison below uses that sample for both systems and is not a result on the full set.",
+          ],
+        },
+        {
           type: "callout",
           title: "About the evaluation labels",
-          body: "The 0–3 reference labels were generated by an LLM (Claude Opus 5.5) following a written labelling guide. They were not reviewed by people, so every number below is agreement with an LLM judge — not with recruiters and not with hiring outcomes.",
+          body: "The 0–3 reference labels were generated by an LLM (Claude Opus 5.5) following a written labelling guide, and the same model wrote the synthetic CVs. The labels were not reviewed by people, so every number below is agreement with an LLM judge, not with recruiters or hiring outcomes.",
         },
         {
           type: "comparison",
@@ -356,6 +370,17 @@ export const projects: Project[] = [
           scale: "Scale ρ 0–1",
           footnote:
             "On the yes/no decision (score ≥ 50 vs. label ≥ 2) the two are level: F1 0.78 for the heuristic and 0.77 for Gemini. Both over-match on hard negatives, roles that look similar but are wrong.",
+        },
+        {
+          type: "image",
+          image: {
+            src: img("applypilot-ai", "analysis.webp"),
+            width: 1600,
+            height: 792,
+            alt: "ApplyPilot AI analysis page showing a fit score of 68 out of 100 with a written fit assessment, in a Turkish-language report.",
+            caption:
+              "A real analysis from the demo account, in a Turkish-language report (the app supports English and Turkish): fit score and written assessment.",
+          },
         },
         {
           type: "image",
@@ -390,15 +415,16 @@ export const projects: Project[] = [
     name: "FitFlow",
     category: "Rule-based planning engine · Web app",
     description:
-      "Turns a short profile into a 7-day workout and nutrition plan using published formulas and explicit rules — deterministic, explainable and bilingual. A mobile app sharing the same engine is in progress.",
+      "Generates personalised seven-day workout and nutrition plans with a rule-based planning engine. Plans are stored locally first with optional cloud sync, and the planning logic is a shared package for the web app and a mobile app in development.",
     technologies: ["Next.js", "React", "Turborepo", "Supabase", "Vitest"],
     highlights: [
-      { value: "Deterministic", label: "same profile, same plan — every number traceable to a formula" },
-      { value: "Local-first", label: "works fully without an account; optional cloud sync" },
+      { value: "7-day", label: "workout and nutrition plan from a short profile, in English or Turkish" },
+      { value: "Rule-based", label: "calorie, macro and training targets from published formulas; no language model" },
+      { value: "Local-first", label: "works without an account; optional cloud sync" },
     ],
     status: [
       { label: "Web: live demo", tone: "live" },
-      { label: "Mobile: in progress", tone: "progress" },
+      { label: "Mobile: in development", tone: "progress" },
     ],
     links: {
       demo: "https://fitai-ai-fitness-planner.vercel.app",
@@ -416,26 +442,26 @@ export const projects: Project[] = [
     seo: {
       title: "FitFlow — case study",
       description:
-        "A rule-based fitness and nutrition planner: Mifflin-St Jeor BMR, activity factors and goal-based macros in a shared engine, local-first storage, EN/TR, and an Expo mobile app in progress.",
+        "A rule-based fitness and nutrition planner: Mifflin-St Jeor BMR, activity factors and goal-based macros in a shared engine, local-first storage, English and Turkish, and an Expo mobile app in development.",
     },
     languages: ["JavaScript"],
     caseStudy: {
       overview: [
         "A bilingual (English/Turkish) web app that turns a short profile — age, height, weight, goal, experience, training frequency and diet — into a 7-day workout and nutrition plan, with PDF export, progress check-ins and optional cloud sync.",
-        "The plan engine is rule-based. It uses published formulas and hand-written rules, not a language model, so every number on screen can be traced back to a formula in the code.",
+        "The plan engine is rule-based. Calorie, macro and training targets come from published formulas and explicit rules in the code, not from a language model. Only the order of meals and the choice of one coaching tip are randomised, for variety.",
       ],
       facts: [
         { label: "Type", value: "Personal project" },
-        { label: "Engine", value: "Rule-based, deterministic" },
+        { label: "Engine", value: "Rule-based" },
         { label: "Web", value: "Live demo" },
-        { label: "Mobile", value: "Expo app, in progress" },
+        { label: "Mobile", value: "Expo app, in development" },
       ],
       problem: [
-        "A fitness plan is a set of numbers people act on: calorie targets, macros, sets, reps and rest times. A plan that changes every time it is generated, or cannot say where a number came from, is hard to trust.",
+        "A fitness plan is a set of numbers people act on: calorie targets, macros, sets, reps and rest times. If those targets change every time a plan is generated, or nobody can say where they came from, the plan is hard to trust.",
         "It also had to work for people who never create an account, and in two languages.",
       ],
       built: [
-        "A shared plan engine package (@fitflow/core) in a Turborepo monorepo, used by the web app and the in-progress mobile app.",
+        "A shared plan engine package (@fitflow/core) in a Turborepo monorepo, used by the web app and the mobile app in development.",
         "A 3-step form with per-step validation and a tabbed result view: overview, workout, meals and coach insights.",
         "A check-in loop: once weigh-ins span at least ten days, the weekly weight change is compared with the goal's target rate and, outside tolerance, a bounded ±100–250 kcal correction is suggested.",
         "Local-first storage: a versioned localStorage store with migration and corruption recovery; optional Supabase sign-in mirrors changes to the cloud under row-level security.",
@@ -475,9 +501,9 @@ export const projects: Project[] = [
           title: "Rules instead of a language model",
           choice: "A transparent, formula-based engine.",
           reasoning:
-            "Every number shown to the user can be reproduced from the formulas in the engine, and the same profile always produces the same plan, which makes the engine straightforward to unit-test.",
+            "Calorie, macro and training targets can be recomputed from the formulas in the engine, and the same profile always gets the same targets, which makes the engine straightforward to unit-test.",
           tradeoff:
-            "Content is limited to what is written into the engine: four options per meal slot per diet, so a 7-day week reuses some meals.",
+            "Content is limited to what is written into the engine: four options per meal slot per diet, so a 7-day week reuses some meals. Meals are shuffled for variety, so two plans for the same profile can list them in a different order.",
         },
         {
           title: "Local-first storage behind one seam",
@@ -531,7 +557,7 @@ export const projects: Project[] = [
         },
       ],
       limitations: [
-        "The mobile app (Expo / React Native) is in progress and not released.",
+        "The mobile app (Expo / React Native) is in development and not released.",
         "Without an account, plans live in the browser's localStorage; clearing browser data deletes them.",
         "Cloud sync is last-write-wins with no conflict resolution.",
         "Meal databases are finite: four options per meal slot per diet.",
@@ -541,7 +567,7 @@ export const projects: Project[] = [
         { group: "Web", items: ["Next.js 14", "React 18", "Tailwind CSS", "jsPDF"] },
         { group: "Engine & tests", items: ["JavaScript", "@fitflow/core", "Vitest"] },
         { group: "Data", items: ["Versioned localStorage", "Supabase (optional, RLS)"] },
-        { group: "Tooling & mobile", items: ["Turborepo", "GitHub Actions", "Expo (in progress)"] },
+        { group: "Tooling & mobile", items: ["Turborepo", "GitHub Actions", "Expo (in development)"] },
       ],
     },
   },

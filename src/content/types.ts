@@ -19,7 +19,8 @@ export type DiagramId =
   | "rag-pipeline"
   | "applypilot-pipeline"
   | "fitflow-engine"
-  | "thesis-gitops";
+  | "thesis-gitops"
+  | "llm-overview";
 
 /** A short, verified result shown on the homepage. */
 export type Highlight = {
@@ -94,6 +95,11 @@ export type Project = {
   cover:
     | { kind: "image"; image: ImageAsset }
     | { kind: "diagram"; id: DiagramId; label: string };
+  /**
+   * Smaller visual for the homepage, when it differs from the cover
+   * (e.g. a simplified diagram instead of the detailed one).
+   */
+  homeVisual?: { kind: "diagram"; id: DiagramId; caption?: string };
   seo: { title: string; description: string };
   /** schema.org programming languages for SoftwareSourceCode. */
   languages: string[];
@@ -109,15 +115,20 @@ export type ExperienceItem = {
   /** Machine-readable dates for <time>. */
   startISO: string;
   endISO: string;
-  summary: string;
-  technologies: string[];
+  /** Two or three short, action-oriented statements. */
+  highlights: string[];
 };
 
 export type EducationItem = {
-  title: string;
   institution: string;
-  period: string;
-  detail: string;
+  location: string;
+  title: string;
+  start: string;
+  /** Omitted for a single term such as "Spring 2024". */
+  end?: string;
+  startISO: string;
+  endISO?: string;
+  points: { text: string; link?: { label: string; href: string } }[];
 };
 
 export type SkillGroup = {

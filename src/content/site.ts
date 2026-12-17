@@ -23,9 +23,9 @@ export const person = {
   asciiName: "Mehmet Keles",
   title: "Computer Engineer · Backend & AI",
   headline:
-    "I build backend systems, AI applications, and the infrastructure that powers them.",
+    "I build backend systems, LLM-powered applications, and the infrastructure that runs them.",
   intro:
-    "Computer Engineering graduate with international experience in Portugal and Poland.",
+    "Computer Engineering graduate with software engineering experience in Türkiye and Portugal, and an Erasmus+ exchange in Poland.",
   email: "mehmettkeles7@gmail.com",
   github: "https://github.com/mehmetkeless00",
   linkedin: "https://linkedin.com/in/mehmetkeless00",
@@ -50,12 +50,20 @@ export const site = {
   name: "Mehmet Keleş",
   defaultTitle: "Mehmet Keleş — Computer Engineer · Backend & AI",
   description:
-    "Portfolio of Mehmet Keleş, a Computer Engineering graduate building backend systems, LLM applications and Kubernetes infrastructure. Case studies with measured results.",
+    "Portfolio of Mehmet Keleş, a Computer Engineering graduate building backend systems, LLM-powered applications and Kubernetes infrastructure. Case studies with measured results and stated limitations.",
   locale: "en_US",
 } as const;
 
+/**
+ * Header navigation. `section` is the id of the homepage section the link
+ * points to; it drives the active-section marker. The Resume link is added
+ * before Contact when `resume.enabled` is true.
+ */
 export const navigation = [
-  { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
-  { label: "About", href: "/#about" },
+  { label: "Projects", href: "/#projects", section: "projects" },
+  { label: "Experience", href: "/#experience", section: "experience" },
+  { label: "Education", href: "/#education", section: "education" },
+  { label: "About", href: "/#about", section: "about" },
 ] as const;
+
+export const contactNav = { label: "Contact", href: "/#contact", section: "contact" } as const;

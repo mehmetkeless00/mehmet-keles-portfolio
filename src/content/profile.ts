@@ -1,7 +1,8 @@
 import type { EducationItem, ExperienceItem, SkillGroup } from "./types";
 
 // Experience, education, skills, about text and additional work.
-// Only facts supplied by Mehmet or verified in public repositories.
+// Only facts supplied by Mehmet or verified in public repositories
+// (see CONTENT_AUDIT.md for which is which).
 
 export const experience: ExperienceItem[] = [
   {
@@ -12,9 +13,11 @@ export const experience: ExperienceItem[] = [
     end: "Sep 2025",
     startISO: "2025-07",
     endISO: "2025-09",
-    summary:
-      "Worked on web and AI workflows for a real estate platform with Next.js, Node.js, Supabase, PostgreSQL and the OpenAI API.",
-    technologies: ["Next.js", "Node.js", "Supabase", "PostgreSQL", "OpenAI API"],
+    highlights: [
+      "Contributed to the development of a real estate platform built with Next.js and Node.js.",
+      "Worked with Supabase and PostgreSQL on backend functionality and data management.",
+      "Contributed to AI-assisted workflows using the OpenAI API.",
+    ],
   },
   {
     organization: "Erametric IT Services",
@@ -24,8 +27,11 @@ export const experience: ExperienceItem[] = [
     end: "Oct 2023",
     startISO: "2023-06",
     endISO: "2023-10",
-    summary: "Worked on REST APIs in C# and .NET backed by Microsoft SQL Server.",
-    technologies: ["C#", ".NET", "REST APIs", "MSSQL"],
+    highlights: [
+      "Developed RESTful APIs and backend services in C# with ASP.NET MVC.",
+      "Implemented service and repository layers following SOLID principles.",
+      "Optimized SQL queries and stored procedures in Microsoft SQL Server.",
+    ],
   },
   {
     organization: "Üsküdar University",
@@ -35,96 +41,108 @@ export const experience: ExperienceItem[] = [
     end: "Apr 2022",
     startISO: "2021-11",
     endISO: "2022-04",
-    summary: "Web work with C#, HTML and CSS while studying.",
-    technologies: ["C#", "HTML", "CSS"],
+    highlights: [
+      "Contributed to web development tasks using C#, HTML and CSS while studying Computer Engineering.",
+    ],
   },
 ];
 
 export const education: EducationItem[] = [
   {
-    title: "B.Sc. in Computer Engineering",
     institution: "Üsküdar University",
-    period: "2021 – 2025",
-    detail: "Program taught in English.",
+    location: "Istanbul, Türkiye",
+    title: "Bachelor of Science in Computer Engineering",
+    start: "2021",
+    end: "2025",
+    startISO: "2021",
+    endISO: "2025",
+    points: [
+      { text: "Program taught entirely in English." },
+      {
+        text: "Bachelor's thesis on Kubernetes-based infrastructure automation and monitoring with Argo CD.",
+        link: { label: "Read about the thesis", href: "/#thesis" },
+      },
+    ],
   },
   {
-    title: "Erasmus+ Exchange",
-    institution: "Lodz University of Technology, Poland",
-    period: "Spring 2024",
-    detail: "Exchange semester.",
+    institution: "Lodz University of Technology",
+    location: "Łódź, Poland",
+    title: "Erasmus+ Exchange Program",
+    start: "Spring 2024",
+    startISO: "2024",
+    points: [
+      { text: "International academic exchange in Computer Engineering." },
+      { text: "Coursework included Operating Systems, Software Engineering and Computer Networks." },
+    ],
   },
 ];
 
-/** First-person introduction, 60–90 words. */
+/** First-person introduction. */
 export const about = [
-  "I'm a Computer Engineering graduate who likes software that can be measured. Most of my work sits where backend engineering meets applied AI: APIs and data pipelines, retrieval and fine-tuning experiments, and the Kubernetes, GitOps and monitoring setup that keeps them running.",
-  "I studied in Istanbul and Łódź and interned in Istanbul and Lisbon. What I care about most is building systems that behave predictably — and being clear about where they stop working.",
+  "I'm a Computer Engineer from Türkiye with a background in backend development, applied AI and infrastructure automation.",
+  "I graduated from Üsküdar University, spent an Erasmus+ semester in Poland and completed software engineering internships in Istanbul and Lisbon.",
+  "My recent work focuses on building LLM applications, evaluating retrieval and fine-tuning approaches, and deploying services with Kubernetes. I'm particularly interested in how AI models can be integrated into reliable software systems.",
 ];
 
 export const skills: SkillGroup[] = [
   {
     name: "AI & Machine Learning",
     items: [
-      "LLM applications (Gemini, OpenAI API)",
-      "RAG: hybrid BM25 + dense retrieval",
-      "QLoRA fine-tuning (TRL, PEFT)",
-      "Ollama, vLLM",
+      "LLM applications",
+      "RAG · hybrid retrieval",
+      "QLoRA fine-tuning",
+      "Model evaluation",
+      "Ollama · vLLM",
       "Qdrant",
-      "LLM evaluation",
+      "Gemini · OpenAI APIs",
     ],
   },
   {
     name: "Backend & Databases",
     items: [
-      "Python, FastAPI",
-      "TypeScript, Node.js",
-      "C#, .NET",
-      "REST APIs",
-      "PostgreSQL, Supabase",
+      "Python · FastAPI",
+      "TypeScript · Node.js",
+      "C# · .NET",
+      "REST API design",
+      "PostgreSQL · Supabase",
       "Microsoft SQL Server",
     ],
   },
   {
     name: "Infrastructure & DevOps",
     items: [
-      "Kubernetes, Helm",
+      "Kubernetes · Helm",
       "Argo CD (GitOps)",
       "Docker",
       "GitHub Actions",
-      "Prometheus, Grafana",
-      "Fluent Bit, Elasticsearch, Kibana",
+      "Prometheus · Grafana",
+      "Git",
     ],
   },
   {
     name: "Frontend",
-    items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML, CSS"],
+    items: ["React", "Next.js", "Tailwind CSS", "HTML · CSS"],
   },
 ];
 
 export const thesis = {
   label: "Bachelor's thesis",
   date: "June 2025",
+  dateISO: "2025-06",
   title: "Kubernetes-Based Infrastructure Automation and Monitoring with ArgoCD",
-  team: "Team project completed by three students",
+  team: "Team of three",
   paragraphs: [
-    "The project applied GitOps to infrastructure automation: the desired state of the cluster is described in a Git repository, and Argo CD continuously compares the running cluster with it and applies the difference. Changes become commits that can be reviewed and rolled back, instead of manual commands.",
-    "Monitoring and centralized logging complete the setup. Prometheus collects metrics and Grafana turns them into dashboards; Fluent Bit forwards container logs to Elasticsearch, where they are searched in Kibana.",
+    "A GitOps setup for Kubernetes: the desired state of the cluster lives in Git, and Argo CD keeps the running cluster in sync with it, so every change is a reviewable commit instead of a manual command.",
+    "Prometheus and Grafana provide metrics and dashboards; Fluent Bit, Elasticsearch and Kibana provide centralized logging.",
   ],
-  technologies: ["Kubernetes", "ArgoCD", "Prometheus", "Grafana", "Fluent Bit", "Elasticsearch", "Kibana"],
+  technologies: ["Kubernetes", "Argo CD", "Prometheus", "Grafana", "Fluent Bit", "Elasticsearch", "Kibana"],
 };
 
 export const otherWork = [
   {
     name: "RE/MAX Real Estate Platform",
-    context: "Internship · RE/MAX Wise",
+    context: "Internship · RE/MAX Wise, Lisbon",
     description:
-      "Contributed to a real estate platform during my software engineering internship at RE/MAX Wise.",
-    href: undefined,
-  },
-  {
-    name: "Blackjack",
-    context: "Early practice project",
-    description: "An early JavaScript practice project: a browser Blackjack game in plain HTML, CSS and JavaScript.",
-    href: "https://github.com/mehmetkeless00/-Blackjack-Game-",
+      "Contributed to a real estate platform during my Erasmus+ software engineering internship, working with Next.js, Node.js, Supabase and the OpenAI API.",
   },
 ] as const;

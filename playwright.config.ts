@@ -21,8 +21,10 @@ export default defineConfig({
     timeout: 60_000,
   },
   projects: [
-    { name: "mobile", use: { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true } },
-    { name: "tablet", use: { viewport: { width: 768, height: 1024 } } },
-    { name: "desktop", use: { viewport: { width: 1440, height: 900 } } },
+    { name: "mobile-375", use: { viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true } },
+    { name: "mobile-390", use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } },
+    { name: "tablet-768", use: { viewport: { width: 768, height: 1024 } } },
+    { name: "laptop-1024", use: { viewport: { width: 1024, height: 768 } } },
+    { name: "desktop-1440", use: { viewport: { width: 1440, height: 900 } } },
   ],
 });

@@ -24,6 +24,14 @@ const banned = [
   "state-of-the-art",
   "world-class",
   "seamless",
+  // Overly absolute claims removed in the second revision.
+  "no data leaves",
+  "every number traceable",
+  "same profile, same plan",
+  "prevents every",
+  "guarantees",
+  // Removed from the portfolio on request.
+  "blackjack",
 ];
 
 // FitFlow must never be described as AI-driven.

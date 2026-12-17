@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Captures full-page screenshots of every page at three widths in both
-// themes, for visual review. Output goes to qa/screenshots (git-ignored).
+// Captures full-page screenshots of every page at five widths in both
+// themes, for visual review. Output goes to qa/screenshots (git-ignored),
+// or to the folder in SHOTS_DIR.
 //
 // Usage: node scripts/screenshots.mjs [baseUrl] [filter]
 
@@ -18,12 +19,15 @@ const pages = [
 ];
 const widths = [
   ["mobile", 375, 812],
+  ["mobile390", 390, 844],
   ["tablet", 768, 1024],
+  ["laptop", 1024, 768],
   ["desktop", 1440, 900],
 ];
+const outDir = process.env.SHOTS_DIR ?? "qa/screenshots";
 const themes = ["light", "dark"];
 
-await mkdir("qa/screenshots", { recursive: true });
+await mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();
 for (const [theme] of themes.map((t) => [t])) {
   for (const [wname, width, height] of widths) {
@@ -44,8 +48,8 @@ for (const [theme] of themes.map((t) => [t])) {
         window.scrollTo(0, 0);
       });
       await page.waitForTimeout(250);
-      await page.screenshot({ path: `qa/screenshots/${id}-viewport.png` });
-      await page.screenshot({ path: `qa/screenshots/${id}-full.png`, fullPage: true });
+      await page.screenshot({ path: `${outDir}/${id}-viewport.png` });
+      await page.screenshot({ path: `${outDir}/${id}-full.png`, fullPage: true });
       console.log(id);
     }
     await context.close();

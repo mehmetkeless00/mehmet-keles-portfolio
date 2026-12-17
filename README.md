@@ -190,6 +190,18 @@ Vercel project settings and redeploy.
 
 ## Deploying to Vercel
 
+**Current deployment:** https://mehmet-keles-portfolio.vercel.app (Vercel Hobby
+plan, project `mehmet-keles-portfolio`). The project is connected to the
+private GitHub repository: every push to `main` deploys to production, and
+pushes to other branches create preview deployments. No environment variables
+are set; the site URL comes from `VERCEL_PROJECT_PRODUCTION_URL`.
+
+Manual deploys from the CLI need Vercel CLI 47.2.2 or newer
+(`npx vercel@latest deploy --prod`). The CLI does not read `.gitignore`, so
+`.vercelignore` keeps QA output, tests and local files out of the upload.
+
+To set up a new deployment from scratch:
+
 1. Create an empty GitHub repository and push this project:
 
    ```bash

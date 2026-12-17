@@ -168,6 +168,22 @@ says exactly that, and lists the shuffled meal order as a trade-off.
 - **RE/MAX platform:** "contributed to" wording only, no logo, screenshots,
   code links or metrics, as instructed.
 - **Blackjack:** removed from the website in the second revision.
+### Final refinement (December 2026)
+
+- **About:** the second paragraph repeated the Education and Experience
+  sections. It now describes how the work is presented (each case study
+  explains how its results were measured and lists its limitations), that the
+  LLM platform was built on an 8 GB laptop with free Kaggle GPUs (section 2)
+  and that ApplyPilot and FitFlow work in English and Turkish (sections 3–4).
+  No motivation or story was added.
+- **Wording:** "deterministic guard" (ApplyPilot overview and diagram
+  description) and "deterministic plan engine" (FitFlow diagram caption) became
+  "rule-based": the ApplyPilot guard only catches certain patterns, and the
+  FitFlow engine shuffles meals (section 4).
+- **Spelling:** British spellings (behaviour, organisations, personalised,
+  randomised, neighbouring, labelling, labelled) were changed to the American
+  spelling the rest of the site uses.
+
 ---
 
 ## 6. Discrepancies found and how the site handles them
@@ -185,6 +201,28 @@ says exactly that, and lists the shuffled meal order as a trade-off.
 | 9 | Private LLM `03-rag-service` README says 66 tests; static count 54 (parametrised). | No test count shown. |
 | 10 | The first version of this site said FitFlow produces the same plan for the same profile; the engine randomises meal order and one tip. | Corrected (see section 4). |
 | 11 | Private LLM `README.md` says "no data leaves" the company boundary; not verified for every data flow. | Replaced by "self-hosted deployment architecture" (see section 2). |
+
+---
+
+## 6a. The CV (`resume/cv.content.mjs`)
+
+The CV repeats facts already on the website; it introduces no new claims.
+
+| CV item | Source |
+| --- | --- |
+| Name, email, GitHub, LinkedIn, location "Türkiye", portfolio URL, title "Computer Engineer \| Backend & AI Engineering" | Supplied by the owner in the CV brief |
+| Experience: roles, organisations, locations, dates and bullets | Section 1 (supplied by the owner); identical to `src/content/profile.ts`, enforced by `npm run check:resume` |
+| Education: degree, dates, English-taught program, thesis title, team of three, June 2025, Erasmus+ Spring 2024 and coursework | Section 1 and section 5 |
+| Skills | Website skills (`profile.ts`) plus JavaScript (FitFlow's language, `projects.ts`), SQL (Microsoft SQL Server and PostgreSQL work), LiteLLM (section 2) |
+| Private LLM Platform bullets: FastAPI services, Ollama, hybrid BM25 + dense retrieval in Qdrant, cited answers, vLLM FP16/AWQ/GPTQ benchmark, 87.5% → 93.8% on 48 manually reviewed questions, about 45% → 1.4% hallucinated values on 200 listings in a separate experiment, k3d/Helm/Argo CD, CI to GHCR, LiteLLM keys/limits/budgets, Prometheus and Grafana | Section 2 |
+| ApplyPilot AI bullets: Next.js, TypeScript, Supabase with row-level security, Zod-validated single Gemini response, rule-based guard, 493 tests in CI, 550 LLM-labeled pairs with Gemini on a separate 100-pair sample | Section 3 |
+| FitFlow bullet: rule-based 7-day plan, Mifflin-St Jeor BMR, goal-based macros, no language model, shared engine with a mobile app in development | Section 4 |
+
+Not in the CV on purpose: phone number, address, photo, date of birth,
+nationality, visa, IELTS, availability, planned degrees, and spoken languages
+(not supplied). The PDF carries only a title in its metadata; Chromium adds
+its own Creator ("Chromium") and Producer ("Skia/PDF") fields and the
+creation date.
 
 ---
 

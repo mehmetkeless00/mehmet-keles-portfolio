@@ -49,7 +49,8 @@ npm run start          # serves the build on http://localhost:3000
 ```
 
 `npm run verify` runs everything that should pass before a commit: lint,
-type check, colour-contrast check, banned-phrase check and the production build.
+type check, colour-contrast check, banned-phrase check, the CV checks and the
+production build.
 
 ### End-to-end tests
 
@@ -66,7 +67,9 @@ hydration errors, broken images, axe WCAG 2.1 AA rules, internal links, the 404
 status of unknown URLs, theme persistence, the mobile menu, header anchors
 (headings must clear the sticky header), the active-section marker, the
 section order, the Education links, copied text without doubled
-screen-reader words, the skip link and the project pager.
+screen-reader words, the skip link, the project pager and the CV (served as a
+PDF, downloaded as `Mehmet-Keles-CV.pdf`, Resume link in the desktop and
+mobile navigation, CV link in the contact section).
 
 `node scripts/screenshots.mjs http://localhost:3100` saves full-page and
 viewport screenshots of every page at the same five widths to `qa/screenshots/`
@@ -92,7 +95,9 @@ src/
   lib/                      JSON-LD, OG image renderer, class helper
   assets/fonts/             Geist TTF files used by the OG image renderer
 public/images/projects/     Optimised screenshots, one folder per project
-scripts/                    Image preparation, contrast, wording, screenshots
+public/Mehmet-Keles-CV.pdf  The CV served by the site (generated, see resume/)
+resume/                     CV source, LaTeX version, fonts, ATS text preview
+scripts/                    Image preparation, contrast, wording, screenshots, CV build and checks
 tests/e2e/                  Playwright tests
 CONTENT_AUDIT.md            Where every claim and number on the site comes from
 ```
@@ -165,16 +170,19 @@ To read a file's dimensions, run
    sitemap entry, the homepage entry and the previous/next links are generated
    from the array; nothing else needs to change.
 
-## Adding a public CV
+## CV
 
-The CV button is hidden because no public CV exists yet.
+The CV is generated from `resume/cv.content.mjs`; see `resume/README.md`.
 
-1. Save the PDF as `public/Mehmet-Keles-CV.pdf`. Check that it contains no
-   phone number or home address you do not want to publish.
-2. In `src/content/site.ts`, set `resume.enabled` to `true`. `resume.href` and
-   `resume.label` control the path and the button text.
-3. Rebuild. A "Download CV" button appears in the hero and a "Resume" link in the
-   navigation before "Contact" (desktop and mobile menu).
+```bash
+npm run resume && npm run check:resume
+```
+
+With `resume.enabled: true` in `src/content/site.ts` the site shows a
+"Download CV" button in the hero (saved as `resume.filename`), a "Resume" link
+before "Contact" in the desktop and mobile navigation (opens the PDF in a new
+tab) and a "Resume" link in the contact section. Set `enabled: false` to hide
+all three.
 
 ## Production domain
 

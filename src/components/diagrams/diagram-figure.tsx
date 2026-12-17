@@ -1,6 +1,13 @@
 import type { DiagramId } from "@/content/types";
 import { cn } from "@/lib/cn";
-import { LlmPlatformTall, LlmPlatformWide, llmPlatformSummary } from "./llm-platform";
+import {
+  LlmOverviewTall,
+  LlmOverviewWide,
+  LlmPlatformTall,
+  LlmPlatformWide,
+  llmOverviewSummary,
+  llmPlatformSummary,
+} from "./llm-platform";
 import {
   ApplyPilotPipeline,
   FitFlowEngine,
@@ -14,6 +21,7 @@ import {
 
 const summaries: Record<DiagramId, string[]> = {
   "llm-platform": llmPlatformSummary,
+  "llm-overview": llmOverviewSummary,
   "rag-pipeline": ragSummary,
   "applypilot-pipeline": applyPilotSummary,
   "fitflow-engine": fitFlowSummary,
@@ -28,6 +36,13 @@ export function DiagramArt({ id, instance }: { id: DiagramId; instance: string }
         <>
           <LlmPlatformWide instance={instance} className="hidden h-auto w-full lg:block" />
           <LlmPlatformTall instance={instance} className="mx-auto block h-auto w-full max-w-[440px] lg:hidden" />
+        </>
+      );
+    case "llm-overview":
+      return (
+        <>
+          <LlmOverviewWide instance={instance} className="mx-auto hidden h-auto w-full max-w-[640px] sm:block" />
+          <LlmOverviewTall instance={instance} className="mx-auto block h-auto w-full max-w-[400px] sm:hidden" />
         </>
       );
     case "rag-pipeline":

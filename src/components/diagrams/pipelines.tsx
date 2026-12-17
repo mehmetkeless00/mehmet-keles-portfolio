@@ -60,7 +60,7 @@ export function ApplyPilotPipeline({ instance, className }: DiagramProps) {
       id={id}
       viewBox="0 0 420 588"
       title="ApplyPilot AI analysis pipeline"
-      description="A browser request passes proxy.ts for session refresh, reaches the /api/analyze route, which checks quota and rate limits in an append-only usage ledger, prepares the resume and job text (PDF check and text extraction, or a job URL import through validated public hosts), makes one schema-constrained Gemini call, validates the JSON with Zod, applies the deterministic fabrication guard and stores the result in Supabase Postgres under row-level security."
+      description="A browser request passes proxy.ts for session refresh, reaches the /api/analyze route, which checks quota and rate limits in an append-only usage ledger, prepares the resume and job text (PDF check and text extraction, or a job URL import through validated public hosts), makes one schema-constrained Gemini call, validates the JSON with Zod, applies the rule-based fabrication guard and stores the result in Supabase Postgres under row-level security."
       className={className}
     >
       <Node x={14} y={16} w={248} h={52} title="Browser" sub="Server Components UI" />

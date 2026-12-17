@@ -80,7 +80,7 @@ export const education: EducationItem[] = [
 /** First-person introduction. */
 export const about = [
   "I'm a Computer Engineer from Türkiye with a background in backend development, applied AI and infrastructure automation.",
-  "I graduated from Üsküdar University, spent an Erasmus+ semester in Poland and completed software engineering internships in Istanbul and Lisbon.",
+  "I prefer claims that can be checked: each case study here explains how its results were measured and lists its limitations next to them. The LLM platform was built on an 8 GB laptop with free Kaggle GPUs, and two of the applications work in both English and Turkish.",
   "My recent work focuses on building LLM applications, evaluating retrieval and fine-tuning approaches, and deploying services with Kubernetes. I'm particularly interested in how AI models can be integrated into reliable software systems.",
 ];
 

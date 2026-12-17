@@ -1,0 +1,13 @@
+# Upload only what the build needs. The Vercel CLI does not read .gitignore.
+.env*
+*.pem
+/qa
+/test-results
+/playwright-report
+/coverage
+/tests
+/.next
+/node_modules
+*.tsbuildinfo
+CONTENT_AUDIT.md
+AGENTS.md

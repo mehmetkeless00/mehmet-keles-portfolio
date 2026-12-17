@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 
-type NavItem = { label: string; href: string; download?: boolean };
+export type NavItem = { label: string; href: string; section?: string; download?: boolean };
 
 /** Menu button and drop-down panel for small screens. */
 export function MobileNav({ items }: { items: readonly NavItem[] }) {
@@ -61,7 +61,7 @@ export function MobileNav({ items }: { items: readonly NavItem[] }) {
                 {item.download ? (
                   <a
                     href={item.href}
-                    className="flex h-12 items-center border-b border-line text-base text-fg last:border-0"
+                    className="flex h-12 items-center gap-3 border-b border-line text-base text-fg before:h-1.5 before:w-1.5 before:rounded-full before:opacity-0"
                     onClick={() => setOpen(false)}
                   >
                     {item.label}
@@ -69,7 +69,8 @@ export function MobileNav({ items }: { items: readonly NavItem[] }) {
                 ) : (
                   <Link
                     href={item.href}
-                    className="flex h-12 items-center border-b border-line text-base text-fg"
+                    data-nav-section={item.section}
+                    className="flex h-12 items-center gap-3 border-b border-line text-base text-fg before:h-1.5 before:w-1.5 before:rounded-full before:bg-accent before:opacity-0 aria-[current]:before:opacity-100"
                     onClick={() => setOpen(false)}
                   >
                     {item.label}

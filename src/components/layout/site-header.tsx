@@ -1,13 +1,19 @@
 import Link from "next/link";
-import { navigation, person, resume } from "@/content/site";
+import { contactNav, navigation, person, resume } from "@/content/site";
 import { Monogram } from "@/components/ui/monogram";
-import { MobileNav } from "./mobile-nav";
+import { MobileNav, type NavItem } from "./mobile-nav";
 import { ThemeToggle } from "./theme-toggle";
 
+// Active link (set by SectionSpy): full-strength text and an accent bar
+// under the label. Keyboard focus keeps the separate outline ring.
+const linkClass =
+  "relative rounded-md px-2.5 py-2 text-sm text-fg-2 transition-colors duration-150 hover:text-fg aria-[current]:text-fg after:pointer-events-none after:absolute after:inset-x-2.5 after:-bottom-px after:h-0.5 after:rounded-full after:bg-accent after:opacity-0 after:transition-opacity aria-[current]:after:opacity-100 lg:px-3 lg:after:inset-x-3";
+
 export function SiteHeader() {
-  const items = [
+  const items: NavItem[] = [
     ...navigation,
     ...(resume.enabled ? [{ label: "Resume", href: resume.href, download: true }] : []),
+    contactNav,
   ];
 
   return (
@@ -22,26 +28,22 @@ export function SiteHeader() {
         </Link>
         <div className="flex items-center gap-1">
           <nav aria-label="Main" className="hidden md:block">
-            <ul className="flex items-center gap-1">
-              {items.map((item) => (
-                <li key={item.href}>
-                  {"download" in item ? (
-                    <a
-                      href={item.href}
-                      className="rounded-md px-3 py-2 text-sm text-fg-2 transition-colors duration-150 hover:text-fg"
-                    >
+            <ul className="flex items-center gap-0.5 lg:gap-1">
+              {items.map((item) =>
+                item.download ? (
+                  <li key={item.href}>
+                    <a href={item.href} className={linkClass}>
                       {item.label}
                     </a>
-                  ) : (
-                    <Link
-                      href={item.href}
-                      className="rounded-md px-3 py-2 text-sm text-fg-2 transition-colors duration-150 hover:text-fg"
-                    >
+                  </li>
+                ) : (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkClass} data-nav-section={item.section}>
                       {item.label}
                     </Link>
-                  )}
-                </li>
-              ))}
+                  </li>
+                ),
+              )}
             </ul>
           </nav>
           <span className="mx-1 hidden h-5 w-px bg-line md:block" aria-hidden="true" />

@@ -60,14 +60,17 @@ npm run test:e2e
 ```
 
 The suite starts `next start` on port 3100 (or reuses a server already running
-there) and checks every page at 375, 768 and 1440 px in light and dark mode:
-horizontal overflow, console and hydration errors, broken images, axe WCAG 2.1
-AA rules, internal links, the 404 status of unknown URLs, theme persistence,
-the mobile menu, the skip link and the project pager.
+there; set `BASE_URL` to test another one) and checks every page at 375, 390,
+768, 1024 and 1440 px in light and dark mode: horizontal overflow, console and
+hydration errors, broken images, axe WCAG 2.1 AA rules, internal links, the 404
+status of unknown URLs, theme persistence, the mobile menu, header anchors
+(headings must clear the sticky header), the active-section marker, the
+section order, the Education links, copied text without doubled
+screen-reader words, the skip link and the project pager.
 
 `node scripts/screenshots.mjs http://localhost:3100` saves full-page and
-viewport screenshots of every page to `qa/screenshots/` (ignored by Git) for
-visual review.
+viewport screenshots of every page at the same five widths to `qa/screenshots/`
+(or to the folder in `SHOTS_DIR`; ignored by Git) for visual review.
 
 ## Directory structure
 
@@ -100,10 +103,20 @@ All text is in `src/content/`. Components never contain personal or project
 facts, so most changes touch only these files.
 
 - **Name, headline, email, GitHub, LinkedIn:** `src/content/site.ts` (`person`).
-- **Experience, education, about text, skills, thesis, other work:** `src/content/profile.ts`.
+- **Header links:** `navigation` and `contactNav` in `site.ts`. Each link's
+  `section` is the id of the homepage section it marks as active.
+- **Experience** (two or three `highlights` per role), **education** (with
+  optional links in `points`), **about text, skills, thesis, other work:**
+  `src/content/profile.ts`.
 - **Projects and case studies:** `src/content/projects.ts`. Each project has
   homepage fields (`description`, `technologies`, `highlights`, `status`,
-  `links`, `cover`) and a `caseStudy` object with the case study sections.
+  `links`, `cover`, and optionally `homeVisual` for a simpler homepage
+  diagram) and a `caseStudy` object with the case study sections.
+
+Homepage order: Hero, Featured projects, Additional engineering work,
+Professional experience, Education, Technical skills, About me, Contact
+(`src/app/page.tsx`). Case study pages end with the same contact section,
+without a section number.
 - **Page titles and descriptions:** `site` in `site.ts` and `seo` on each project.
 
 After editing, run `npm run verify`. The wording check
@@ -161,7 +174,7 @@ The CV button is hidden because no public CV exists yet.
 2. In `src/content/site.ts`, set `resume.enabled` to `true`. `resume.href` and
    `resume.label` control the path and the button text.
 3. Rebuild. A "Download CV" button appears in the hero and a "Resume" link in the
-   navigation (desktop and mobile menu).
+   navigation before "Contact" (desktop and mobile menu).
 
 ## Production domain
 

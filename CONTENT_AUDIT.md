@@ -6,10 +6,9 @@ public GitHub repositories:
 - `private-llm-platform` — github.com/mehmetkeless00/private-llm-platform
 - `applypilot-ai` — github.com/mehmetkeless00/applypilot-ai
 - `fitai-ai-fitness-planner` (shown as **FitFlow**) — github.com/mehmetkeless00/fitai-ai-fitness-planner
-- `-Blackjack-Game-` — github.com/mehmetkeless00/-Blackjack-Game-
 
 The repositories were read at the state they were in when this site was built
-(December 2026). Nothing in them was executed; numbers come from committed
+(December 2026) and re-checked for the second revision (17 December 2026). Nothing in them was executed; numbers come from committed
 READMEs, result files and source code. Personal facts (experience, education,
 contact details) come from the owner's brief. This file is not served by the
 website: it lives in the repository root, outside `public/`.
@@ -19,26 +18,39 @@ Content files on the site: `src/content/site.ts`, `src/content/profile.ts`,
 
 ---
 
-## 1. Personal information (owner's brief)
+## 1. Personal information — supplied by the owner
+
+None of this can be checked against a repository. It is shown as supplied,
+with light editing for consistency; no responsibilities, results or outcomes
+were added.
 
 | Claim on the site | Source |
 | --- | --- |
-| Mehmet Keleş, Computer Engineer · Backend & AI | Brief |
-| Headline and supporting sentence (Portugal and Poland) | Brief, verbatim |
-| Email, GitHub and LinkedIn URLs | Brief |
-| RE/MAX Wise, Lisbon, Software Engineering Intern (Erasmus+), Jul–Sep 2025; Next.js, Node.js, Supabase, PostgreSQL, OpenAI API workflows | Brief |
-| Erametric IT Services, Istanbul, Backend Software Engineering Intern, Jun–Oct 2023; C#/.NET REST APIs and MSSQL | Brief |
-| Üsküdar University, Working Student (Web), Nov 2021–Apr 2022; C#, HTML, CSS | Brief |
-| B.Sc. Computer Engineering, Üsküdar University, 2021–2025, taught in English | Brief |
-| Erasmus+ exchange, Lodz University of Technology, Spring 2024 | Brief |
+| Mehmet Keleş, Computer Engineer · Backend & AI | First brief |
+| Headline "I build backend systems, LLM-powered applications, and the infrastructure that runs them." | Second-revision brief, verbatim |
+| Supporting line: experience in Türkiye and Portugal, Erasmus+ exchange in Poland | Second-revision brief, verbatim |
+| Hero summary: Focus, Education, International (Lisbon, Łódź), Core stack | Second-revision brief (suggested content) |
+| Email, GitHub and LinkedIn URLs | First brief, confirmed in the second |
+| RE/MAX Wise, Lisbon, Software Engineering Intern (Erasmus+), Jul–Sep 2025: real estate platform with Next.js and Node.js; Supabase and PostgreSQL for backend functionality and data management; AI-assisted workflows with the OpenAI API | Second-revision brief (bullet points supplied by the owner; wording lightly edited) |
+| Erametric IT Services, Istanbul, Backend Software Engineering Intern, Jun–Oct 2023: RESTful APIs and backend services in C# with ASP.NET MVC; service and repository layers following SOLID; SQL query and stored-procedure optimisation in Microsoft SQL Server | Second-revision brief (supplied bullets) |
+| Üsküdar University, Working Student (Web), Nov 2021–Apr 2022: web development tasks with C#, HTML and CSS | Second-revision brief (supplied bullet) |
+| B.Sc. Computer Engineering, Üsküdar University, Istanbul, 2021–2025, taught entirely in English; thesis on Kubernetes-based infrastructure automation and monitoring with Argo CD | Second-revision brief |
+| Erasmus+ exchange, Lodz University of Technology, Łódź, Spring 2024; coursework included Operating Systems, Software Engineering and Computer Networks | Second-revision brief. Presented as an exchange, not as a degree. |
+| About text (three paragraphs) | Second-revision brief (preferred copy, used nearly verbatim) |
 | Bachelor's thesis, June 2025, team of three, Kubernetes / Argo CD / Prometheus / Grafana / Fluent Bit / Elasticsearch / Kibana | Brief (described at concept level only; no individual contribution, results or metrics are claimed) |
+| RE/MAX Real Estate Platform ("contributed to") | Brief; no logo, screenshots, client data or code links |
+| Technical skills | Selection from the second-revision brief's priority list and the technologies verifiably used in the three public repositories; Git added on request. No levels or percentages. |
 
-Responsibilities, results or outcomes beyond the brief were not added.
+**Repository-verified** facts are everything in sections 2–4: project
+descriptions, metrics, architecture and limitations.
 
 **Deliberately left out:** phone number, home address, availability or work
 permit status, visa matters, language test scores, finances, future education
-plans and unfinished degrees. No public CV exists, so the CV button is hidden
-(`resume.enabled = false`).
+plans and unfinished degrees. No public CV exists, so the CV button and the Resume navigation link are
+hidden (`resume.enabled = false`).
+
+**Removed in the second revision:** the Blackjack practice project (only its
+presentation on this site; the GitHub repository was not touched).
 
 ---
 
@@ -57,11 +69,24 @@ plans and unfinished degrees. No public CV exists, so the CV button is hidden
 | Micro F1 | 0.67 → 0.79 → 0.975 | `04-fine-tuning/results/summary.csv` | Exact: 0.667 / 0.792 / 0.975. |
 | Training setup | Llama 3.2 3B, QLoRA r=16, 0.76% (24.3M) trainable, 94 min on a T4, 4.4 GB peak | `04-fine-tuning/README.md` | 3,000 train / 300 val / 200 test. |
 | Labels | Rule-derived silver labels | `04-fine-tuning/README.md`, `04-fine-tuning/DATASET.md` | Some measured errors may be label noise; stated on the site. |
-| Hardware | 8 GB MacBook; GPU work on free Kaggle T4s; GPU spend $0 | `README.md` (top, and cost table) | Emphasised on the site as resource efficiency. |
+| Hardware | 8 GB MacBook; GPU work on free Kaggle T4s; GPU rental cost $0 | `README.md` (top, and cost table) | Emphasised on the site as resource efficiency. |
 | TTFT | p50 at 4 users 15.7 s → 0.22 s, throughput 2.1× | `README.md` phase table; `01-ollama-api/README.md`; `01-ollama-api/results/load_test.csv` | Ollama parallel slots 1 → 4. |
 | vLLM AWQ | 3.8× faster decode at 1 user, 535 tok/s at 64 users, within 0.5 pt of FP16 on GSM8K | `02-vllm-benchmark/README.md`; `02-vllm-benchmark/results/` | On a T4. |
 | GitOps | Git commit → running in cluster 142 s | `05-platform/README.md` | `replicas: 2` pushed → 2 ready pods (60 s polling + jitter). |
 | End-to-end check | 8/8, gateway 401/403/429/422, RAG through gateway | `05-platform/README.md`; `05-platform/results/e2e-*.txt` | |
+
+### Framing corrected in the second revision
+
+| Before | After | Reason / source |
+| --- | --- | --- |
+| Diagram label "COMPANY NETWORK · NO DATA LEAVES" | "SELF-HOSTED DEPLOYMENT ARCHITECTURE" | The repository README uses "Company boundary: no data leaves" (`README.md`, diagram), but not every data flow was verified (e.g. image pulls, CI, Kaggle experiments). The absolute claim was dropped. |
+| "GPU spend $0" | "GPU rental cost $0" | `README.md` cost table: Kaggle T4 time $0, laptop and GitHub $0. The wording no longer implies the project had no hardware cost at all. |
+| vLLM shown as part of the platform | vLLM drawn dashed as the "GPU-node option, benchmarked on Kaggle" | `05-platform/README.md`: the `ollama` Service "would front a vLLM Deployment" on a GPU cluster, and the gateway's vLLM route is commented ("GPU day"). vLLM itself only ran on Kaggle (`02-vllm-benchmark/`). |
+| "A platform for companies that cannot send data…" | "A personal project… designed for organisations that…" | Avoids implying a real customer deployment. |
+
+The homepage now shows a simplified overview diagram (`llm-overview`) that
+separates the self-hosted deployment from the Kaggle experimentation
+environment; the detailed diagram stays on the case study.
 
 ### Architecture and decisions
 LiteLLM gateway (virtual keys, RPM/TPM limits, budgets, spend in Postgres),
@@ -86,6 +111,7 @@ need replicas) are the ones stated in those READMEs.
 | Automated tests | 493 | `README.md` ("493 tests … run in CI on every push"), `.github/workflows/` | A static count finds ~494 `it`/`test` declarations, one of them an opt-in live test; consistent. |
 | Evaluation set | 550 CV–job pairs (450 production snippets + 100 full-text), 30 synthetic CV personas | `eval/README.md`, `eval/data/` | |
 | Labels | Generated by an LLM (Claude Opus 5.5), no human review | `eval/README.md` (`data/labels/` row and "Results"), `eval/LABELLING_GUIDE.md` | Stated in a callout and in limitations. The same model wrote the synthetic CVs (also stated). |
+| Scored pairs | Heuristic on every valid pair: 429 of 450 snippet pairs and 99 of 100 full-text pairs | `eval/results/2026-12-04-baselines.md` (status table) | Stated on the case study ("Two datasets, two scopes"). |
 | Ranking agreement (Spearman ρ) | Heuristic 0.66 [0.48, 0.80], Gemini 0.78 [0.70, 0.85] | `eval/results/2026-12-04-baselines.md` ("Heuristic vs Gemini on the 100-pair sample") | **100-pair sample only** (free-tier quota). CV-level bootstrap 95% CIs. |
 | Yes/no decision F1 | Heuristic 0.78, Gemini 0.77 | same file | Same 100 pairs. |
 | Hard negatives | Both systems over-match neighbouring roles | same file (bucket "neighbour") | |
@@ -93,7 +119,14 @@ need replicas) are the ones stated in those READMEs.
 | Heuristic | Deterministic weighted keyword / seniority score | `src/lib/jobs/match.ts` | |
 | Stack | Next.js 16, React 19, TypeScript, Tailwind v4, Supabase (Auth, Postgres + RLS, Storage), Gemini 3.5 Flash-Lite, Zod, Stripe, Vitest | `package.json`, `README.md` | |
 | Other features | Versioned resumes, append-only usage ledger, SSRF-safe URL import, EN/TR | `README.md`, `supabase/migrations/`, `src/` | |
-| Live demo | https://applypilot-ai-tawny.vercel.app | Brief; returned HTTP 200 when checked | |
+| Live demo | https://applypilot-ai-tawny.vercel.app | Brief; returned HTTP 200 when checked |
+| English and Turkish | EN · TR shown as a homepage highlight | `README.md`, `src/` dictionaries; the public landing page has an EN/TR switch |
+
+Homepage wording changed to "Rule-based validation helps prevent unsupported
+claims": the guard (`src/lib/ai/sanitize.ts`) drops suggestions that add an
+unsupported year, metric or proper noun. It does not catch every possible
+fabrication, so the site no longer says "drops any suggestion that invents a
+fact". |
 
 ---
 
@@ -115,20 +148,26 @@ fails the check if it is.
 | Web demo | https://fitai-ai-fitness-planner.vercel.app (brief; HTTP 200 when checked) |
 | Mobile app status: in progress | Brief and `apps/mobile` |
 
+### Corrected in the second revision
+The first version said "same profile, same plan — every number traceable to
+a formula". That was too strong: `generateSmartPlan.js` shuffles meals with
+`Math.random` (`shuffle` and `createMealDealer`, around lines 1301–1325) and
+picks one coaching tip at random (`generatePersonalizedAdvice`, around line
+1675). Calorie, macro and training targets are deterministic. The site now
+says exactly that, and lists the shuffled meal order as a trade-off.
+
 ### Not quoted
 - The number of tests (see discrepancies).
 
 ---
 
-## 5. Thesis, RE/MAX and Blackjack
+## 5. Thesis and RE/MAX
 
 - **Thesis:** described only from the brief (topic, tools, team of three, June
   2025), at concept level. No grade, results or individual contribution claimed.
 - **RE/MAX platform:** "contributed to" wording only, no logo, screenshots,
   code links or metrics, as instructed.
-- **Blackjack:** one sentence; source link to the public repository (plain
-  HTML/CSS/JavaScript, confirmed from the repository files).
-
+- **Blackjack:** removed from the website in the second revision.
 ---
 
 ## 6. Discrepancies found and how the site handles them
@@ -144,6 +183,8 @@ fails the check if it is.
 | 7 | ApplyPilot `README.md` uses "Production-grade", which is on the avoid-list. | Not used anywhere on the site. |
 | 8 | The FitFlow repository name contains "ai". | The site uses the name FitFlow and says "rule-based, no LLM". |
 | 9 | Private LLM `03-rag-service` README says 66 tests; static count 54 (parametrised). | No test count shown. |
+| 10 | The first version of this site said FitFlow produces the same plan for the same profile; the engine randomises meal order and one tip. | Corrected (see section 4). |
+| 11 | Private LLM `README.md` says "no data leaves" the company boundary; not verified for every data flow. | Replaced by "self-hosted deployment architecture" (see section 2). |
 
 ---
 
@@ -167,12 +208,15 @@ with `scripts/prepare-images.mjs`.
 
 | Project | Used | Excluded and why |
 | --- | --- | --- |
-| ApplyPilot | `analysis.png` (top crop: score and summary; shows only `demo@example.com`), `ats-keywords.png` (employer names replaced by `[Company]`) | `dashboard.png` (real target company names), `new-analysis.png` and `cover-letter.png` (a real employer name and a personal application), `suggestions.png` (real CV text), `login.png` (no information value) |
+| ApplyPilot | `landing-en.webp` (homepage visual): the public landing page of the live demo, captured 17 December 2026 in English without signing in, submitting anything or calling an API. Its score card is the page's built-in example (fictional "Acme" job), and the caption says so. `analysis.png` (top crop, now in the case study: score and summary; shows only `demo@example.com`), `ats-keywords.png` (employer names replaced by `[Company]`) | `dashboard.png` (real target company names), `new-analysis.png` and `cover-letter.png` (a real employer name and a personal application), `suggestions.png` (real CV text), `login.png` (no information value) |
 | FitFlow | Plan overview (cover), workout tab, light-mode landing page — sample data only | `home-mobile.png` (not needed) |
 | Private LLM | `03-rag.png`, `04-finetune.png`, `06-grafana.png` (terminal output and dashboard; no keys or tokens visible) | `02-argocd-tree.png`, `05-gateway.png` (checked, contain no secrets; not needed for the story) |
 
-The ApplyPilot screenshots show a Turkish-language report; captions say so and
-note that the app supports English and Turkish.
+The two screenshots of real analyses show a Turkish-language report; captions
+say so and note that the app supports English and Turkish. No English
+screenshot of a real analysis exists in the repository, and producing one
+would need a sign-in and a model call, so none was made. Screenshot text was
+not edited or translated.
 
 ---
 
@@ -180,5 +224,8 @@ note that the app supports English and Turkish.
 
 `npm run check:content` scans all content for the avoid-list (for example
 "passionate developer", "cutting-edge", "highly scalable", "production-grade",
-"enterprise-ready") and fails if FitFlow is described as AI-powered. The check
+"enterprise-ready"), the absolute claims removed in the second revision ("no
+data leaves", "every number traceable", "same profile, same plan", "prevents
+every", "guarantees") and the word "Blackjack", and fails if FitFlow is
+described as AI-powered. The check
 passes for the current content.

@@ -162,9 +162,10 @@ test.describe("desktop navigation", () => {
     const nav = page.getByRole("navigation", { name: "Main" });
     const active = nav.getByRole("link", { name: "Experience" });
     await expect(active).toHaveAttribute("aria-current", "location");
-    // Active: accent bar, no outline.
-    const bar = await active.evaluate((el) => getComputedStyle(el, "::after").opacity);
-    expect(bar).toBe("1");
+    // Active: accent bar, no outline. Poll: the bar fades in over 150 ms.
+    await expect
+      .poll(() => active.evaluate((el) => getComputedStyle(el, "::after").opacity))
+      .toBe("1");
     // Focus: outline ring on a link that is not active.
     const other = nav.getByRole("link", { name: "About" });
     await other.focus();

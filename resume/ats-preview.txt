@@ -2,57 +2,58 @@
 # This approximates what an applicant tracking system reads. Regenerate with npm run check:resume.
 
 Mehmet Keleş
-Computer Engineer | Backend & AI Engineering
-mehmettkeles7@gmail.com | mehmet-keles-portfolio.vercel.app | Türkiye
-github.com/mehmetkeless00 | linkedin.com/in/mehmetkeless00
+Computer Engineer | Backend, AI, Monitoring and Kubernetes Security
+mehmettkeles7@gmail.com | linkedin.com/in/mehmetkeless00 | github.com/mehmetkeless00
+Istanbul, Türkiye | mehmet-keles-portfolio.vercel.app
 Summary
-Computer Engineering graduate (English-taught B.Sc.) building backend services, LLM applications and the
-infrastructure that runs them: Python and TypeScript APIs, RAG, QLoRA fine-tuning with measured evaluations, and
-Kubernetes with Argo CD. Software engineering internships in Istanbul and Lisbon; Erasmus+ exchange in Poland.
-Technical Skills
-Languages: Python, TypeScript, JavaScript, C#, SQL
-Backend: FastAPI, Node.js, .NET (ASP.NET MVC), REST APIs, PostgreSQL, Supabase, Microsoft SQL Server
-AI & LLMs: RAG (hybrid retrieval), QLoRA fine-tuning, LLM evaluation, Qdrant, Ollama, vLLM, Gemini and OpenAI APIs
-Infrastructure: Kubernetes, Helm, Argo CD, Docker, GitHub Actions, Prometheus, Grafana, Git
-Frontend: React, Next.js, Tailwind CSS
-Professional Experience
-Software Engineering Intern (Erasmus+) | RE/MAX Wise, Lisbon, Portugal | Jul 2025 – Sep 2025
-Contributed to the development of a real estate platform built with Next.js and Node.js.
-Worked with Supabase and PostgreSQL on backend functionality and data management.
-Contributed to AI-assisted workflows using the OpenAI API.
-Backend Software Engineering Intern | Erametric IT Services, Istanbul, Türkiye | Jun 2023 – Oct 2023
-Developed RESTful APIs and backend services in C# with ASP.NET MVC.
-Implemented service and repository layers following SOLID principles.
-Optimized SQL queries and stored procedures in Microsoft SQL Server.
-Working Student (Web) | Üsküdar University, Istanbul, Türkiye | Nov 2021 – Apr 2022
-Contributed to web development tasks using C#, HTML and CSS while studying Computer Engineering.
-Selected Projects
-Private LLM Platform | Self-hosted LLM platform
-Case study · GitHub
-Built Python/FastAPI services for model serving with Ollama and for document Q&A with hybrid retrieval (BM25 +
-dense search in Qdrant) and cited answers; benchmarked vLLM (FP16, AWQ, GPTQ) on a T4.
-Improved correct RAG answers from 87.5% to 93.8% (48 manually reviewed answerable questions) by adding hybrid
-retrieval and a jurisdiction filter, with the same model and prompt.
-In a separate extraction experiment, QLoRA fine-tuning of Llama 3.2 3B on a free Kaggle T4 reduced hallucinated
-values from about 45% to 1.4% (200 held-out listings).
-Deployed the services to a local Kubernetes cluster with Docker, Helm and Argo CD (GitOps), CI to GHCR, a LiteLLM
-gateway with per-team keys, rate limits and budgets, and Prometheus/Grafana monitoring.
-ApplyPilot AI | Full-stack LLM application
-Case study · Live demo · GitHub
-Built a bilingual (English/Turkish) app with Next.js, TypeScript and Supabase (PostgreSQL, row-level security) that
-matches resumes against job descriptions: fit score, skill gaps, ATS keywords and tailored suggestions.
-Constrained Gemini to one structured JSON response validated with Zod, plus a rule-based guard that drops
-suggestions adding unsupported dates, metrics or names.
-Covered routes, the analysis engine, the guard and billing with 493 automated tests in CI; built an evaluation
-harness with 550 LLM-labeled CV–job pairs (Gemini evaluated on a separate 100-pair sample).
-FitFlow | Rule-based workout and nutrition planner
-Case study · Live demo · GitHub
-Built a rule-based planner that turns a short profile into a 7-day workout and nutrition plan from published formulas
-(Mifflin-St Jeor BMR, goal-based macros), with no language model; one engine for web and mobile (in development).
+Computer Engineering graduate (taught 100% in English) working across backend development, monitoring and
+Kubernetes security. Built and security-reviewed a self-hosted LLM platform on Kubernetes with GitOps, CI security
+scanning, Prometheus alerting and network policies, and shipped ApplyPilot AI, a full-stack product with 493 automated
+tests. Bachelor’s thesis on Kubernetes monitoring and centralized logging. Backend experience in C#/.NET and Node.js
+from internships in Türkiye and Portugal (Erasmus+), plus an Erasmus+ study semester in Poland.
+Projects
+Private LLM Platform | Kubernetes, Helm, Argo CD, GitHub Actions, Prometheus Nov 2026 – Dec 2026
+• Self-hosted LLM platform (model serving, RAG API, vector DB, LLM gateway) on Kubernetes (k3d), packaged
+as a Helm chart and deployed with an Argo CD app-of-apps; git push to running cluster in 142 s, self-heal in 2 s;
+github.com/mehmetkeless00/private-llm-platform
+• CI on GitHub Actions: tests, multi-arch image builds pushed to GHCR, gitleaks secret scanning and Trivy
+image/config scans that fail the build on HIGH or CRITICAL findings
+• Monitoring with kube-prometheus-stack: Grafana dashboards and Alertmanager rules for latency, error ratio and
+outages; the latency alert fired under a load test; end-to-end test script 8/8
+• Security review found internal services reachable without a key; closed them with default-deny NetworkPolicies
+and hardened pods (non-root, read-only filesystem, all capabilities dropped)
+• Benchmarked vLLM on a T4 GPU: AWQ quantization gave 3.8x faster decoding, continuous batching reached
+535 tokens/s at 64 users; all GPU work at $0 on free cloud GPUs
+B.Sc. Thesis: Kubernetes-Based Infrastructure Automation and Monitoring with ArgoCD Jun 2025
+• Team project with two classmates. Centralized logging with Fluent Bit, Elasticsearch and Kibana; metrics and
+dashboards with Prometheus and Grafana; GitOps deployment with ArgoCD; end-to-end testing and
+troubleshooting; full text (PDF)
+ApplyPilot AI | TypeScript, Next.js, Supabase, Gemini API, Stripe 2026
+• AI job-application product with Supabase row-level security, rate limits and Stripe billing; 493 tests in CI on
+every change
+Experience
+RE/MAX Wise Lisbon, Portugal
+Software Engineering Intern (Erasmus+ Traineeship) – Next.js, Node.js, PostgreSQL Jul 2025 – Sep 2025
+• Built API-driven workflows for property and SEO content, using the OpenAI API for structured content
+generation
+• Developed backend automation pipelines and RESTful endpoints and integrated third-party APIs
+Erametric IT Services Istanbul, Türkiye
+Backend Software Engineering Intern – C#, .NET, ASP.NET MVC, MSSQL Jun 2023 – Oct 2023
+• Developed RESTful APIs and backend services in C#/.NET; optimized MSSQL queries and stored procedures
+Üsküdar University Istanbul, Türkiye
+Working Student (Web) – university web pages with C#, HTML and CSS Nov 2021 – Apr 2022
 Education
-B.Sc. in Computer Engineering | Üsküdar University, Istanbul, Türkiye | 2021 – 2025
-Program taught entirely in English.
-Bachelor's thesis (team of three, June 2025): Kubernetes-Based Infrastructure Automation and Monitoring with
-ArgoCD, covering GitOps with Argo CD, Prometheus and Grafana, and EFK logging.
-Erasmus+ Exchange Program | Lodz University of Technology, Łódź, Poland | Spring 2024
-Coursework included Operating Systems, Software Engineering and Computer Networks.
+Üsküdar University Istanbul, Türkiye
+B.Sc. Computer Engineering (100% English-taught); CGPA 3.04/4.00 Sep 2021 – Oct 2025
+• Relevant coursework: Database Management Systems, Software Engineering, Computer Networks, Operating
+Systems, Data Mining, Statistics
+Lodz University of Technology Erasmus+ Student Mobility, Computer Engineering Lodz, Poland
+Spring semester 2024
+Skills
+Containers and Orchestration: Docker, Kubernetes (k3s/k3d), Helm, Argo CD (GitOps)
+CI/CD and Security: GitHub Actions, GHCR, gitleaks, Trivy, NetworkPolicies, pod hardening
+Monitoring and Logging: Prometheus, Alertmanager, Grafana, Elasticsearch, Kibana, Fluent Bit
+Programming: Python, Bash, C#, TypeScript, JavaScript, SQL, Java
+Backend and Data: FastAPI, .NET, Node.js, PostgreSQL, MSSQL, Qdrant; LLM serving with Ollama, vLLM,
+LiteLLM
+Languages: Turkish (native), English (B2, IELTS Academic 6.0; degree taught in English), Arabic (conversational)

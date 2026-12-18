@@ -204,25 +204,38 @@ says exactly that, and lists the shuffled meal order as a trade-off.
 
 ---
 
-## 6a. The CV (`resume/cv.content.mjs`)
+## 6a. The CV (`resume/Mehmet-Keles-CV.pdf`)
 
-The CV repeats facts already on the website; it introduces no new claims.
+The CV is the owner's own PDF (compiled from their LaTeX source) and replaced
+an earlier generated draft. `npm run check:resume` checks that its
+experience, education and thesis match `src/content/profile.ts`.
 
-| CV item | Source |
+Facts in the CV that the website does not show, checked against the
+private-llm-platform repository (commits of 6 December 2026):
+
+| CV statement | Source |
 | --- | --- |
-| Name, email, GitHub, LinkedIn, location "Türkiye", portfolio URL, title "Computer Engineer \| Backend & AI Engineering" | Supplied by the owner in the CV brief |
-| Experience: roles, organisations, locations, dates and bullets | Section 1 (supplied by the owner); identical to `src/content/profile.ts`, enforced by `npm run check:resume` |
-| Education: degree, dates, English-taught program, thesis title, team of three, June 2025, Erasmus+ Spring 2024 and coursework | Section 1 and section 5 |
-| Skills | Website skills (`profile.ts`) plus JavaScript (FitFlow's language, `projects.ts`), SQL (Microsoft SQL Server and PostgreSQL work), LiteLLM (section 2) |
-| Private LLM Platform bullets: FastAPI services, Ollama, hybrid BM25 + dense retrieval in Qdrant, cited answers, vLLM FP16/AWQ/GPTQ benchmark, 87.5% → 93.8% on 48 manually reviewed questions, about 45% → 1.4% hallucinated values on 200 listings in a separate experiment, k3d/Helm/Argo CD, CI to GHCR, LiteLLM keys/limits/budgets, Prometheus and Grafana | Section 2 |
-| ApplyPilot AI bullets: Next.js, TypeScript, Supabase with row-level security, Zod-validated single Gemini response, rule-based guard, 493 tests in CI, 550 LLM-labeled pairs with Gemini on a separate 100-pair sample | Section 3 |
-| FitFlow bullet: rule-based 7-day plan, Mifflin-St Jeor BMR, goal-based macros, no language model, shared engine with a mobile app in development | Section 4 |
+| Default-deny NetworkPolicies after a security review; non-root, read-only, all capabilities dropped | `05-platform/charts/llm-platform/templates/networkpolicy.yaml`, commit "fix(security): network policies make the gateway the only path to the model" |
+| gitleaks and Trivy in CI, failing on HIGH or CRITICAL | `.github/workflows/security.yml`, commit "feat(security): gitleaks + trivy in CI" |
+| Multi-arch images to GHCR | `.github/workflows/images.yml` (`linux/amd64,linux/arm64`) |
+| Git to cluster in 142 s, self-heal in 2 s, e2e 8/8, alert fired under load | Repository README, phase 5 row; `05-platform/README.md` |
+| AWQ 3.8x faster decoding, 535 tokens/s at 64 users | `02-vllm-benchmark/README.md`. The 3.8x figure is for one user; at 64 users the gain is 1.09x. |
 
-Not in the CV on purpose: phone number, address, photo, date of birth,
-nationality, visa, IELTS, availability, planned degrees, and spoken languages
-(not supplied). The PDF carries only a title in its metadata; Chromium adds
-its own Creator ("Chromium") and Producer ("Skia/PDF") fields and the
-creation date.
+Owner-supplied details not on the website: CGPA, coursework, Java and Bash,
+Arabic (conversational), the thesis PDF link (Google Drive, publicly
+viewable).
+
+Open points for the owner:
+
+- The Languages line contains an IELTS score, which the owner earlier asked
+  to keep off the website. `npm run check:resume` fails on it until the
+  owner removes it or confirms it may be published.
+- "3.8x faster decoding" could say "at 1 user" to match the benchmark.
+- Spelling differs from the website in places ("Lodz" for Łódź, "ArgoCD"
+  next to "Argo CD", RE/MAX role "(Erasmus+ Traineeship)").
+
+The PDF metadata has empty Title, Author, Subject and Keywords; pdfTeX adds
+its own Creator, Producer and creation date.
 
 ---
 

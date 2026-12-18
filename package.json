@@ -11,7 +11,6 @@
     "check:contrast": "node scripts/check-contrast.mjs",
     "check:content": "node scripts/check-banned-phrases.mjs",
     "images": "node scripts/prepare-images.mjs",
-    "resume": "node scripts/build-resume.mjs",
     "check:resume": "node --no-warnings scripts/check-resume.mjs",
     "test:e2e": "playwright test",
     "verify": "npm run lint && npm run typecheck && npm run check:contrast && npm run check:content && npm run check:resume && npm run build"

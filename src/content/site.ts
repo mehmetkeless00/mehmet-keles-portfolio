@@ -36,9 +36,9 @@ export const person = {
 /**
  * Resume / CV.
  *
- * The PDF is generated from resume/cv.content.mjs by `npm run resume` and
- * served from public/Mehmet-Keles-CV.pdf. With `enabled: false` every CV
- * link (hero button, Resume nav item, contact link) is hidden.
+ * The PDF is supplied by the owner (resume/Mehmet-Keles-CV.pdf, checked by
+ * `npm run check:resume`) and served from public/Mehmet-Keles-CV.pdf.
+ * With `enabled: false` every CV link (hero button, Resume nav item, contact link) is hidden.
  */
 export const resume = {
   enabled: true,

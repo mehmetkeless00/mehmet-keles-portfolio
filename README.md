@@ -95,9 +95,9 @@ src/
   lib/                      JSON-LD, OG image renderer, class helper
   assets/fonts/             Geist TTF files used by the OG image renderer
 public/images/projects/     Optimised screenshots, one folder per project
-public/Mehmet-Keles-CV.pdf  The CV served by the site (generated, see resume/)
-resume/                     CV source, LaTeX version, fonts, ATS text preview
-scripts/                    Image preparation, contrast, wording, screenshots, CV build and checks
+public/Mehmet-Keles-CV.pdf  The CV served by the site (supplied, see resume/)
+resume/                     The reviewed CV and its ATS text preview
+scripts/                    Image preparation, contrast, wording, screenshots, CV checks
 tests/e2e/                  Playwright tests
 CONTENT_AUDIT.md            Where every claim and number on the site comes from
 ```
@@ -172,10 +172,11 @@ To read a file's dimensions, run
 
 ## CV
 
-The CV is generated from `resume/cv.content.mjs`; see `resume/README.md`.
+The CV is a PDF supplied by the owner; see `resume/README.md` for how to
+replace it.
 
 ```bash
-npm run resume && npm run check:resume
+npm run check:resume
 ```
 
 With `resume.enabled: true` in `src/content/site.ts` the site shows a

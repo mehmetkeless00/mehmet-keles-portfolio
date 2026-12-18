@@ -46,4 +46,3 @@ next-env.d.ts
 /qa
 
 # CV build intermediates
-/resume/.build

@@ -200,12 +200,61 @@ export const projects: Project[] = [
           },
         },
       ],
+      security: {
+        intro: [
+          "A security review probed the running cluster from the inside. From a throwaway pod in the default namespace, with no API key, the model server, the RAG service, the vector database and the gateway's metrics all answered. Keys, rate limits and budgets only applied to clients that chose to go through the gateway.",
+          "The fixes make the gateway the only path to the model and add rule-based scanners to CI next to code review.",
+        ],
+        probe: {
+          title: "Probe from a pod with no key",
+          description: "The same requests before and after the network policies, from a pod in the default namespace.",
+          rows: [
+            { target: "Ollama directly, around the gateway", before: "200", after: "Blocked" },
+            { target: "rag-service /documents (upload, delete, ask)", before: "200", after: "Blocked" },
+            { target: "Qdrant (no authentication of its own)", before: "200", after: "Blocked" },
+            { target: "LiteLLM /metrics (spend, key aliases, team names)", before: "200", after: "Blocked" },
+            { target: "The internet", before: "200", after: "200" },
+          ],
+          footnote:
+            "Checked after the change: the same probe, Prometheus targets still up, and the end-to-end script passing 8 of 8 steps with the policies on.",
+        },
+        measures: [
+          {
+            title: "Network policies",
+            body: "Default deny in both namespaces. Only rag-service may call Qdrant, rag-service and opted-in team namespaces may call the gateway, only the gateway and ollama-api (which checks its own API keys) may call the model host, and Postgres accepts connections only from its own namespace. The model runs outside the cluster, so pods are kept away from it by egress rules rather than an ingress rule.",
+          },
+          {
+            title: "Pod hardening",
+            body: "The platform's own containers and Postgres run as non-root with a read-only root filesystem, all Linux capabilities dropped and the RuntimeDefault seccomp profile. The config scan found a root init container in the Qdrant chart and a writable root filesystem in Postgres; both were fixed.",
+          },
+          {
+            title: "Secret scanning",
+            body: "gitleaks scans the whole Git history on every push and once a week, with findings redacted from the public CI log. On 6 December 2026 it covered 90 commits and found no leaks.",
+          },
+          {
+            title: "Image and config scanning",
+            body: "Trivy scans both images and the manifests Argo CD deploys. The build fails on HIGH or CRITICAL findings that have a fix. Seven fixable HIGH findings (OpenSSL, zstd) were closed by installing Debian security updates in the Dockerfiles.",
+          },
+          {
+            title: "Dependencies",
+            body: "pip-audit checks both Python lock files in CI, and Dependabot opens weekly update pull requests for GitHub Actions, base images and Python packages.",
+          },
+        ],
+        image: {
+          src: img("private-llm-platform", "security-probe.webp"),
+          width: 1138,
+          height: 226,
+          alt: "Terminal output of the probe from a pod with no key: Ollama directly, rag-service /documents, Qdrant and LiteLLM /metrics are blocked; the internet returns HTTP 200.",
+          caption: "The probe after the change, from the repository's demo script.",
+        },
+      },
       limitations: [
         "Evaluation sets are small: 48 answerable RAG questions and 200 test listings. The results describe these datasets, not other document collections or production traffic.",
         "All RAG evaluation questions name their jurisdiction, the best case for the region filter.",
         "One unanswerable question still gets an invented answer in every run. The number check flags it, but the service does not refuse it.",
         "The remaining RAG errors are generation errors from the 3B model; the repository names a larger model as the next step.",
         "The platform runs on a single-node local cluster. Secrets are created outside Git and there is no log stack yet.",
+        "47 HIGH findings without an available fix remain in the images, mostly system tools (mount, login) that a non-root, read-only container cannot use. Network policies reach a new pod a few seconds after it starts, and a new namespace must be added to the model-host egress rule by hand.",
       ],
       stack: [
         { group: "Models & ML", items: ["Llama 3.2 3B", "nomic-embed-text", "Ollama", "vLLM", "TRL", "PEFT"] },

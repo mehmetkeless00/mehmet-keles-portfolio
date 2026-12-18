@@ -63,6 +63,19 @@ export type ResultBlock =
   | { type: "callout"; title: string; body: string }
   | { type: "image"; image: ImageAsset };
 
+/** A security review: what was reachable before and after, and what changed. */
+export type SecurityReview = {
+  intro: string[];
+  probe: {
+    title: string;
+    description: string;
+    rows: { target: string; before: string; after: string }[];
+    footnote: string;
+  };
+  measures: { title: string; body: string }[];
+  image?: ImageAsset;
+};
+
 export type CaseStudy = {
   overview: string[];
   /** Key facts shown in the case study header. */
@@ -75,6 +88,8 @@ export type CaseStudy = {
   secondaryDiagram?: { id: DiagramId; caption: string };
   decisions: Decision[];
   results: ResultBlock[];
+  /** Optional section between the results and the limitations. */
+  security?: SecurityReview;
   limitations: string[];
   stack: { group: string; items: string[] }[];
 };

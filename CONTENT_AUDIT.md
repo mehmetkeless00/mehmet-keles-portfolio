@@ -98,6 +98,25 @@ kube-prometheus-stack, GitHub Actions → GHCR. Sources: `README.md`,
 BM25 rebuilt on start; T4 lacks bf16; the gateway as an extra hop that would
 need replicas) are the ones stated in those READMEs.
 
+### Security review section (added December 2026)
+
+Source: `05-platform/README.md` ("Network policies (Week 6 security
+review)" and the scanner table), `.github/workflows/security.yml`,
+`.github/workflows/images.yml`, `05-platform/charts/llm-platform/values.yaml`,
+`05-platform/gateway/db/postgres.yaml` and the commits of 6 December 2026.
+
+| Site statement | Source |
+| --- | --- |
+| Probe table: Ollama, rag-service `/documents`, Qdrant, LiteLLM `/metrics` 200 → blocked; internet 200 → 200 | README before/after table; `docs/demo/07-security.png` |
+| Verified with the same probe, Prometheus targets up, `e2e.sh` 8/8 | README, "Verified:" line |
+| Which pods may call Qdrant, the gateway and the model host; Postgres only from its namespace; egress `ipBlock.except` for the model host | README bullets on both `networkpolicy.yaml` files |
+| Non-root, read-only root filesystem, capabilities dropped, RuntimeDefault seccomp | `values.yaml` lines 26–34, `postgres.yaml` |
+| Qdrant root init container and Postgres writable root filesystem, fixed | README scanner table, "trivy config" row |
+| gitleaks over the whole history on push and weekly, `--redact`, 90 commits and no leaks on 6 December 2026 | `security.yml`; README scanner table |
+| Trivy fails on fixable HIGH/CRITICAL; 7 fixed (OpenSSL, zstd) via Debian updates; 47 unfixable HIGH remain | `images.yml` (`--ignore-unfixed`); README scanner table |
+| pip-audit on both lock files, weekly Dependabot PRs | README "Dependencies" paragraph |
+| Limitation: policies reach a new pod after a few seconds; new namespaces need a model-host egress entry | README "Learned" paragraph and model-host bullet |
+
 ### Not quoted
 - Test counts: `03-rag-service/README.md` says 66 tests; a static count gives
   54 declarations because of parametrisation. Neither number is shown.
@@ -261,7 +280,7 @@ with `scripts/prepare-images.mjs`.
 | --- | --- | --- |
 | ApplyPilot | `landing-en.webp` (homepage visual): the public landing page of the live demo, captured 17 December 2026 in English without signing in, submitting anything or calling an API. Its score card is the page's built-in example (fictional "Acme" job), and the caption says so. `analysis.png` (top crop, now in the case study: score and summary; shows only `demo@example.com`), `ats-keywords.png` (employer names replaced by `[Company]`) | `dashboard.png` (real target company names), `new-analysis.png` and `cover-letter.png` (a real employer name and a personal application), `suggestions.png` (real CV text), `login.png` (no information value) |
 | FitFlow | Plan overview (cover), workout tab, light-mode landing page — sample data only | `home-mobile.png` (not needed) |
-| Private LLM | `03-rag.png`, `04-finetune.png`, `06-grafana.png` (terminal output and dashboard; no keys or tokens visible) | `02-argocd-tree.png`, `05-gateway.png` (checked, contain no secrets; not needed for the story) |
+| Private LLM | `03-rag.png`, `04-finetune.png`, `06-grafana.png`, `07-security.png` (top crop: the probe results; the cut-off last line is left out) (terminal output and dashboard; no keys or tokens visible) | `02-argocd-tree.png`, `05-gateway.png` (checked, contain no secrets; not needed for the story) |
 
 The two screenshots of real analyses show a Turkish-language report; captions
 say so and note that the app supports English and Turkish. No English

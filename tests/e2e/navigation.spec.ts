@@ -219,3 +219,26 @@ test("removed and corrected content stays out", async ({ page }) => {
     expect(text, path).not.toContain("same profile, same plan");
   }
 });
+
+test("only the Private LLM case study has a security review, numbered in sequence", async ({ page }) => {
+  const outline = async () =>
+    page.locator("main article section[id][aria-labelledby]").evaluateAll((els) =>
+      els.map((el) => [el.id, el.querySelector(".label.tabular")?.textContent ?? ""]),
+    );
+
+  await page.goto("/projects/private-llm-platform");
+  const llm = await outline();
+  expect(llm.map(([id]) => id)).toEqual([
+    "overview", "problem", "built", "how-it-works", "decisions", "results", "security", "limitations", "stack",
+  ]);
+  expect(llm.map(([, n]) => n)).toEqual(["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
+  const probe = page.locator("#security table");
+  await expect(probe.getByRole("columnheader")).toHaveText(["Target", "Before", "After"]);
+  await expect(probe.getByRole("row", { name: /Ollama directly/ })).toContainText("Blocked");
+  await expect(probe.getByRole("row", { name: /The internet/ })).not.toContainText("Blocked");
+
+  await page.goto("/projects/applypilot-ai");
+  const other = await outline();
+  expect(other.map(([id]) => id)).not.toContain("security");
+  expect(other.map(([, n]) => n)).toEqual(["01", "02", "03", "04", "05", "06", "07", "08"]);
+});

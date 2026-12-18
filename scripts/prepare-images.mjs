@@ -69,6 +69,12 @@ const jobs = [
     dest: "private-llm-platform/grafana-load.webp",
     width: 1800,
   },
+  {
+    src: "private-llm-platform/docs/demo/07-security.png",
+    dest: "private-llm-platform/security-probe.webp",
+    crop: { left: 0, top: 0, width: 1138, height: 226 },
+    width: 1138,
+  },
 ];
 
 for (const job of jobs) {

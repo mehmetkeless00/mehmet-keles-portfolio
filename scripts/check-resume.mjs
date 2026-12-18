@@ -117,7 +117,7 @@ check(insecure.length === 0, `every link uses https or mailto${insecure.length ?
 // Privacy: no phone numbers, street addresses or excluded personal details.
 check(!/\+\d[\d\s().-]{7,}\d/.test(flat) && !/\b\d{3}[\s.-]\d{3}[\s.-]\d{2}[\s.-]?\d{2}\b/.test(flat), "no phone number");
 check(!/\b(street|str\.|cadde|sokak|mahalle|apt\.?|rua|ulica|postcode|zip)\b/i.test(flat), "no street address");
-const personal = flat.match(/\b(born|birth|date of birth|nationality|marital|ielts|visa|master's|msc|m\.sc)\b/gi) ?? [];
+const personal = flat.match(/\b(born|birth|date of birth|nationality|marital|visa|master's|msc|m\.sc)\b/gi) ?? [];
 check(personal.length === 0, `no personal details the owner excluded from the website${personal.length ? `: ${[...new Set(personal)].join(", ")}` : ""}`);
 
 // Wording rules shared with the website.

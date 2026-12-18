@@ -30,8 +30,8 @@ systems it only checks that the public copy is identical) and fails unless:
   `src/content/`;
 - the email, GitHub, LinkedIn, portfolio and listed repository links are
   clickable, and every link uses https or mailto;
-- there is no phone number, street address, birth date, nationality, visa,
-  IELTS or master's wording, and no banned phrase;
+- there is no phone number, street address, birth date, nationality, visa
+  or master's wording (the owner chose to show the IELTS score), and no banned phrase;
 - FitFlow, if listed, is not described with AI or LLM wording, and 550
   ApplyPilot pairs, if mentioned, come with the separate 100-pair sample;
 - there is no author, subject or keyword metadata;

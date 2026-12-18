@@ -227,9 +227,9 @@ viewable).
 
 Open points for the owner:
 
-- The Languages line contains an IELTS score, which the owner earlier asked
-  to keep off the website. `npm run check:resume` fails on it until the
-  owner removes it or confirms it may be published.
+- The Languages line shows an IELTS score. The owner earlier asked to keep
+  it off the website, then confirmed on 18 December 2026 that it may stay;
+  `npm run check:resume` no longer rejects it.
 - "3.8x faster decoding" could say "at 1 user" to match the benchmark.
 - Spelling differs from the website in places ("Lodz" for Łódź, "ArgoCD"
   next to "Argo CD", RE/MAX role "(Erasmus+ Traineeship)").
